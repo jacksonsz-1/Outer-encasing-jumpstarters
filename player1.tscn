@@ -1,3 +1,30 @@
 [gd_scene format=3 uid="uid://dpx72icv41w15"]
 
+[ext_resource type="Script" uid="uid://oxggsionnsds" path="res://player_1.gd" id="1_ng0wg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ctkvv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wtpuq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ctkvv"]
+
 [node name="Node3D" type="Node3D" unique_id=332201072]
+
+[node name="Player1" type="CharacterBody3D" parent="." unique_id=1033837640]
+script = ExtResource("1_ng0wg")
+speed = null
+jump_vel = null
+sensitivity = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player1" unique_id=1399906732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ctkvv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player1/CollisionShape3D" unique_id=913350184]
+material_override = SubResource("StandardMaterial3D_wtpuq")
+mesh = SubResource("CapsuleMesh_ctkvv")
+
+[node name="Head" type="Node3D" parent="Player1" unique_id=79433932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player1/Head" unique_id=140423960]
