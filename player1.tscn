@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dpx72icv41w15"]
 
 [ext_resource type="Script" uid="uid://dbfeg2relphkt" path="res://player_1.gd" id="1_ng0wg"]
+[ext_resource type="PackedScene" uid="uid://bd7n2o865a3bb" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
+[ext_resource type="Texture2D" uid="uid://be20dmx6lug8p" path="res://assets/crosshair-001.png" id="3_ytgb6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_renmy"]
 
@@ -34,3 +36,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="player1" unique_id=1125858974]
 root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_ng0wg")
+[node name="MGP7_Rigged2" parent="player1/Node3D/Camera3D" unique_id=211149504 instance=ExtResource("2_pqb02")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4993261, -0.34625864, -0.4504804)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player1" unique_id=1932410900]
+
+[node name="crosshair" type="Control" parent="player1/CanvasLayer" unique_id=716579208]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cross" type="TextureRect" parent="player1/CanvasLayer/crosshair" unique_id=1092885873]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = -74.0
+offset_top = -74.0
+offset_right = 74.0
+offset_bottom = 74.0
+texture = ExtResource("3_ytgb6")
