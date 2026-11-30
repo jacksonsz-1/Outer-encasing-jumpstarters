@@ -4,17 +4,18 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-@export var mouse_sensitivity: float = 0.002 
-@onready var head: Node3D = $Node3D/Camera3D
+@export var mouse_sensitivity: float = 0.002
+@onready var head: Node3D = $Node3D
+@onready var cam: Camera3D = $Node3D/Camera3D
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	## cam.current = is_multiplayer_authority()
 
 
-@onready var cam = $Node3D/Camera3D
-## func _enter_tree():
-	## set_multiplayer_authority(name.to_int())
+
+func _enter_tree():
+	set_multiplayer_authority(name.to_int())
 	
 
 	
@@ -42,7 +43,9 @@ func _physics_process(delta: float) -> void:
 
 		move_and_slide()
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if not is_multiplayer_authority():
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
