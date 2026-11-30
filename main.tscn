@@ -14,12 +14,14 @@ size = Vector3(10, 0.001, 10)
 [node name="Node3D" parent="." unique_id=332201072 instance=ExtResource("1_ig7tw")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=469890094]
+visible = false
 
 [node name="Join" type="Button" parent="CanvasLayer" unique_id=1641020911]
 offset_left = 384.0
 offset_top = 240.0
 offset_right = 512.0
 offset_bottom = 297.0
+disabled = true
 text = "join"
 
 [node name="Host" type="Button" parent="CanvasLayer" unique_id=1992344274]
@@ -27,6 +29,7 @@ offset_left = 121.0
 offset_top = 242.0
 offset_right = 245.0
 offset_bottom = 303.0
+disabled = true
 text = "host"
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=931520718]

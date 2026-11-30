@@ -64,3 +64,11 @@ offset_top = -25.0
 offset_right = 24.0
 offset_bottom = 23.0
 texture = ExtResource("3_ytgb6")
+
+[node name="HSlider" type="HSlider" parent="player1/CanvasLayer" unique_id=1211535585]
+offset_left = 347.0
+offset_top = 990.0
+offset_right = 1537.0
+offset_bottom = 1006.0
+
+[connection signal="value_changed" from="player1/CanvasLayer/HSlider" to="player1" method="_on_h_slider_value_changed"]
