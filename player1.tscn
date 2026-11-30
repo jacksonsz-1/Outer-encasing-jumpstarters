@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbfeg2relphkt" path="res://player_1.gd" id="1_ng0wg"]
 [ext_resource type="PackedScene" uid="uid://bd7n2o865a3bb" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
-[ext_resource type="Texture2D" uid="uid://be20dmx6lug8p" path="res://assets/crosshair-001.png" id="3_ytgb6"]
+[ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_renmy"]
 
@@ -56,8 +56,16 @@ grow_vertical = 2
 [node name="cross" type="TextureRect" parent="CanvasLayer/crosshair" unique_id=1092885873]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 0
-offset_left = -74.0
-offset_top = -74.0
-offset_right = 74.0
-offset_bottom = 74.0
+offset_left = -24.0
+offset_top = -25.0
+offset_right = 24.0
+offset_bottom = 23.0
 texture = ExtResource("3_ytgb6")
+
+[node name="HSlider" type="HSlider" parent="player1/CanvasLayer" unique_id=1211535585]
+offset_left = 347.0
+offset_top = 990.0
+offset_right = 1537.0
+offset_bottom = 1006.0
+
+[connection signal="value_changed" from="player1/CanvasLayer/HSlider" to="player1" method="_on_h_slider_value_changed"]
