@@ -9,14 +9,17 @@ const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
 	## this hides the mouse
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	cam.current = is_multiplayer_authority()
 
 
 @onready var cam = $Node3D/Camera3D
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
-func _ready():
-	cam.current = is_multiplayer_authority()
+	
+
+	
+	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if is_multiplayer_authority():

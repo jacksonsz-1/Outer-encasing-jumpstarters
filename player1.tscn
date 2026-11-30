@@ -33,11 +33,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
 [node name="Camera3D" type="Camera3D" parent="player1/Node3D" unique_id=1850651311]
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="player1" unique_id=1125858974]
-root_path = NodePath("../..")
-replication_config = SubResource("SceneReplicationConfig_ng0wg")
 [node name="MGP7_Rigged2" parent="player1/Node3D/Camera3D" unique_id=211149504 instance=ExtResource("2_pqb02")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4993261, -0.34625864, -0.4504804)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="player1" unique_id=1125858974]
+replication_config = SubResource("SceneReplicationConfig_ng0wg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="player1" unique_id=1932410900]
 
