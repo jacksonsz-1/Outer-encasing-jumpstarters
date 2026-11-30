@@ -35,7 +35,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4993261, -0.34625864, -0.4504804)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1125858974]
-root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_ng0wg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1932410900]
