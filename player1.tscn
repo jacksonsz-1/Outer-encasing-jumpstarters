@@ -16,32 +16,31 @@ properties/1/path = NodePath("player1:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Node3D" type="Node3D" unique_id=332201072]
-
-[node name="player1" type="CharacterBody3D" parent="." unique_id=956141028]
+[node name="player1" type="CharacterBody3D" unique_id=956141028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_ng0wg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="player1" unique_id=1164566740]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1164566740]
 shape = SubResource("CapsuleShape3D_renmy")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="player1" unique_id=793389713]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=793389713]
 mesh = SubResource("CapsuleMesh_k4rvc")
 
-[node name="Node3D" type="Node3D" parent="player1" unique_id=833940298]
+[node name="Node3D" type="Node3D" parent="." unique_id=833940298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
-[node name="Camera3D" type="Camera3D" parent="player1/Node3D" unique_id=1850651311]
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1850651311]
 
-[node name="MGP7_Rigged2" parent="player1/Node3D/Camera3D" unique_id=211149504 instance=ExtResource("2_pqb02")]
+[node name="MGP7_Rigged2" parent="Node3D/Camera3D" unique_id=211149504 instance=ExtResource("2_pqb02")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4993261, -0.34625864, -0.4504804)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="player1" unique_id=1125858974]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1125858974]
+root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_ng0wg")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="player1" unique_id=1932410900]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1932410900]
 
-[node name="crosshair" type="Control" parent="player1/CanvasLayer" unique_id=716579208]
+[node name="crosshair" type="Control" parent="CanvasLayer" unique_id=716579208]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -55,7 +54,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="cross" type="TextureRect" parent="player1/CanvasLayer/crosshair" unique_id=1092885873]
+[node name="cross" type="TextureRect" parent="CanvasLayer/crosshair" unique_id=1092885873]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 0
 offset_left = -74.0
