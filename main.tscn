@@ -58,5 +58,10 @@ text = "host"
 _spawnable_scenes = PackedStringArray("uid://dpx72icv41w15")
 spawn_path = NodePath("..")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1460503220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.575779, 0.7087021, 2.3739872)
+use_collision = true
+size = Vector3(7.6726074, 2.4174042, 11.5896)
+
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
