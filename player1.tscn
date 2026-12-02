@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpx72icv41w15"]
 
 [ext_resource type="Script" uid="uid://dbfeg2relphkt" path="res://player_1.gd" id="1_ng0wg"]
-[ext_resource type="PackedScene" uid="uid://bd7n2o865a3bb" path="res://assets/first person shooter assets/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
+[ext_resource type="PackedScene" uid="uid://btkfclkmvf8oe" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
 [ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_renmy"]
@@ -31,8 +31,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1850651311]
 
-[node name="MGP7_Rigged2" parent="Node3D/Camera3D" unique_id=211149504 instance=ExtResource("2_pqb02")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4993261, -0.34625864, -0.4504804)
+[node name="MGP7_gun" parent="Node3D/Camera3D" unique_id=772388769 instance=ExtResource("2_pqb02")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.5838218, -0.4531212, -0.47191846)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1932410900]
 
