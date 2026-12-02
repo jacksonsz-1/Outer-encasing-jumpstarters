@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 100
+const JUMP_VELOCITY = 6
 
 @export var mouse_sensitivity: float = 0.002
 @onready var head: Node3D = $Node3D
