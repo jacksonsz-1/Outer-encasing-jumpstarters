@@ -66,7 +66,7 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.145, -0.15, -0.4)
 material_override = SubResource("StandardMaterial3D_38mv4")
 mesh = SubResource("SphereMesh_k4rvc")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Eyes/Eye1" unique_id=1616827717]
+[node name="pupil" type="MeshInstance3D" parent="Node3D/Eyes/Eye1" unique_id=1616827717]
 transform = Transform3D(0.19698873, 0.034575175, 1.5113291e-09, -0.0055910293, 0.03185434, 0.19736779, 0.034120128, -0.19439614, 0.032341287, 0.08865583, 0.07399273, -0.43116665)
 mesh = SubResource("TorusMesh_renmy")
 
@@ -75,7 +75,7 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.14475217, -0.1499999
 material_override = SubResource("StandardMaterial3D_ph7m5")
 mesh = SubResource("SphereMesh_renmy")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Eyes/Eye2" unique_id=314993099]
+[node name="pupil1" type="MeshInstance3D" parent="Node3D/Eyes/Eye2" unique_id=314993099]
 transform = Transform3D(0.19452229, -0.045876406, 0.007511212, -6.6473376e-07, 0.032312404, 0.19737245, -0.046487227, -0.1919668, 0.031427275, -0.11212665, 0.073999405, -0.43000007)
 mesh = SubResource("TorusMesh_k4rvc")
 
