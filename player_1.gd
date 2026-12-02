@@ -1,9 +1,56 @@
 extends CharacterBody3D
 
-@export var speed = 5.0
-@export var jump_vel: float = 4.5
-@export var sensitivity: float = 0.002
 
-var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+const SPEED = 5.0
+const JUMP_VELOCITY = 4.5
 
-@onready var head: 
+@export var mouse_sensitivity: float = 0.002
+@onready var head: Node3D = $Node3D
+@onready var cam: Camera3D = $Node3D/Camera3D
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	## cam.current = is_multiplayer_authority()
+
+
+
+func _enter_tree():
+	set_multiplayer_authority(name.to_int())
+	
+
+	
+	
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if is_multiplayer_authority():
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+
+		# Handle jump.
+		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+
+		# Get the input direction and handle the movement/deceleration.
+		# As good practice, you should replace UI actions with custom gameplay actions.
+		var input_dir := Input.get_vector("left", "right", "up", "down")
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		if direction:
+			velocity.x = direction.x * SPEED
+			velocity.z = direction.z * SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+			velocity.z = move_toward(velocity.z, 0, SPEED)
+
+		move_and_slide()
+
+func _input(event: InputEvent) -> void:
+	if not is_multiplayer_authority():
+		return
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	mouse_sensitivity = value
