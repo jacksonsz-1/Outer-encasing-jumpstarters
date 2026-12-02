@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 
-const SPEED = 6.0
+const SPEED = 50
 const JUMP_VELOCITY = 6.3
 
 @export var mouse_sensitivity: float = 0.002

@@ -32,10 +32,10 @@ shadow_enabled = true
 environment = SubResource("Environment_1bvp3")
 
 [node name="ground" type="CSGBox3D" parent="." unique_id=804943699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.727364, 0, 2.7977543)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0535812, 0, 2.7977543)
 autosmooth = true
 use_collision = true
-size = Vector3(205.35059, 0, 114.31531)
+size = Vector3(157.7887, 0, 114.31531)
 material = SubResource("StandardMaterial3D_ytgb6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=469890094]
@@ -72,6 +72,30 @@ size = Vector3(31.42566, 0.543663, 11.5896)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4448757, 3.174984, 3.659853)
 use_collision = true
 size = Vector3(5.743622, 0.18833542, 3.7579803)
+
+[node name="wall1" type="CSGBox3D" parent="." unique_id=1552889605]
+transform = Transform3D(-0.06649488, -0.99778676, 0, 0.99778676, -0.06649488, 0, 0, 0, 1, 73.33079, 48.345573, -6.647682)
+visible = false
+use_collision = true
+size = Vector3(100.65332, 1, 177.81714)
+
+[node name="wall2" type="CSGBox3D" parent="." unique_id=330448884]
+transform = Transform3D(0.038746968, -0.99924904, 0, 0.99924904, 0.038746968, 0, 0, 0, 1, -80.6308, 21.465347, -13.295364)
+visible = false
+use_collision = true
+size = Vector3(100.65332, 1, 177.81714)
+
+[node name="wall3" type="CSGBox3D" parent="." unique_id=1753286788]
+transform = Transform3D(0.00023382338, -0.011035796, -0.999939, 0.9997756, 0.021182965, 1.110223e-16, 0.021181677, -0.99971473, 0.011038274, -1.5661869, 30.318192, 59.915207)
+visible = false
+use_collision = true
+size = Vector3(100.65332, 1, 177.81714)
+
+[node name="wall4" type="CSGBox3D" parent="." unique_id=909763060]
+transform = Transform3D(0.99974155, 0.007865835, 0.021329284, 0.021411987, -0.010584603, -0.9997146, -0.007637834, 0.99991304, -0.010750287, -21.25978, -0.8875973, -54.743977)
+visible = false
+use_collision = true
+size = Vector3(216.40857, 1, 114.756226)
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
