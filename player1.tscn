@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpx72icv41w15"]
 
 [ext_resource type="Script" uid="uid://dbfeg2relphkt" path="res://player_1.gd" id="1_ng0wg"]
-[ext_resource type="PackedScene" uid="uid://bd7n2o865a3bb" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
+[ext_resource type="PackedScene" uid="uid://bd7n2o865a3bb" path="res://assets/first person shooter assets/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
 [ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_renmy"]
