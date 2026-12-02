@@ -6,16 +6,22 @@ const JUMP_VELOCITY = 4.5
 
 @export var mouse_sensitivity: float = 0.002
 @onready var head: Node3D = $Node3D
+
+
 @onready var cam: Camera3D = $Node3D/Camera3D
-
-func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	## cam.current = is_multiplayer_authority()
-
 
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
+	
+	
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	cam.current = is_multiplayer_authority()
+
+
+
+
 	
 
 	

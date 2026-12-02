@@ -1,7 +1,7 @@
 extends Node3D
 
 var peer = ENetMultiplayerPeer.new()
-@export var player_scene: PackedScene
+@export var player_scene : PackedScene
 
 func _on_host_pressed() -> void:
 	peer.create_server(1027)
@@ -15,10 +15,11 @@ func _on_join_pressed() -> void:
 	multiplayer.multiplayer_peer = peer
 	$CanvasLayer.hide()
 
+
 func add_player(id = 1):
 	var player = player_scene.instantiate()
 	player.name = str(id)
-	add_child(player)
+	call_deferred("add_child", player)
 	
 	
 func exit_game(id):
