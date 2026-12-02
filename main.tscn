@@ -18,7 +18,7 @@ sky = SubResource("Sky_h2yge")
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytgb6"]
-albedo_color = Color(0.7431003, 0.55096257, 1, 1)
+albedo_color = Color(0.81960785, 0.73333335, 0.45882353, 1)
 
 [node name="Main" type="Node3D" unique_id=1271341292]
 script = ExtResource("1_0xm2m")
@@ -32,26 +32,26 @@ shadow_enabled = true
 environment = SubResource("Environment_1bvp3")
 
 [node name="ground" type="CSGBox3D" parent="." unique_id=804943699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18585873, 0, -0.030309677)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.727364, 0, 2.7977543)
 autosmooth = true
 use_collision = true
-size = Vector3(50, 0, 50)
+size = Vector3(205.35059, 0, 114.31531)
 material = SubResource("StandardMaterial3D_ytgb6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=469890094]
 
 [node name="Join" type="Button" parent="CanvasLayer" unique_id=1641020911]
-offset_left = 384.0
-offset_top = 240.0
-offset_right = 512.0
-offset_bottom = 297.0
+offset_left = 1106.0
+offset_top = 237.0
+offset_right = 1625.0
+offset_bottom = 808.0
 text = "join"
 
 [node name="Host" type="Button" parent="CanvasLayer" unique_id=1992344274]
-offset_left = 121.0
-offset_top = 242.0
-offset_right = 245.0
-offset_bottom = 303.0
+offset_left = 252.0
+offset_top = 232.0
+offset_right = 773.0
+offset_bottom = 814.0
 text = "host"
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=931520718]
@@ -62,6 +62,16 @@ spawn_path = NodePath("..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.575779, 0.7087021, 2.3739872)
 use_collision = true
 size = Vector3(7.6726074, 2.4174042, 11.5896)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1662819520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.094727, 4.599821, 2.3739872)
+use_collision = true
+size = Vector3(31.42566, 0.543663, 11.5896)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=400845391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4448757, 3.174984, 3.659853)
+use_collision = true
+size = Vector3(5.743622, 0.18833542, 3.7579803)
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
