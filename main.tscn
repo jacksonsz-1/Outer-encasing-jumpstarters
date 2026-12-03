@@ -21,6 +21,8 @@ glow_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytgb6"]
 albedo_color = Color(0.81960785, 0.73333335, 0.45882353, 1)
 
+[sub_resource type="PrismMesh" id="PrismMesh_renmy"]
+
 [node name="Main" type="Node3D" unique_id=1271341292]
 script = ExtResource("1_0xm2m")
 player_scene = ExtResource("1_ig7tw")
@@ -79,6 +81,16 @@ spawn_path = NodePath("..")
 
 [node name="mapObstacles" type="Node3D" parent="." unique_id=987948202]
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="mapObstacles" unique_id=1125529004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.513062, 4.3413115, -14.962938)
+use_collision = true
+size = Vector3(7.802307, 0.001, 9.991699)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="mapObstacles" unique_id=686310535]
+transform = Transform3D(1, 0, -2.1827873e-10, 0, 1, 0, 8.1490725e-10, 0, 1, 13.111908, 1.9694107, -4.4958534)
+use_collision = true
+size = Vector3(27.223816, 0.29199806, 9.991699)
+
 [node name="wall1" type="CSGBox3D" parent="mapObstacles" unique_id=1552889605]
 transform = Transform3D(-0.06649488, -0.99778676, 0, 0.99778676, -0.06649488, 0, 0, 0, 1, 73.33079, 48.345573, -6.647682)
 visible = false
@@ -103,13 +115,10 @@ visible = false
 use_collision = true
 size = Vector3(216.40857, 1, 114.756226)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=686310535]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.845764, 3.1514876, -4.4958496)
+[node name="CSGMesh3D" type="CSGMesh3D" parent="mapObstacles" unique_id=759092660]
+transform = Transform3D(-4.5996985, 8.879346, 0, -8.879346, -4.5996985, 0, 0, 0, 10, -48.40635, 1.016263, 0)
 use_collision = true
-size = Vector3(30.691528, 0.001, 9.991699)
-
-[node name="Bush_Common" parent="." unique_id=1829721573 instance=ExtResource("3_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.643623, 0.2346947, 22.44771)
+mesh = SubResource("PrismMesh_renmy")
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
