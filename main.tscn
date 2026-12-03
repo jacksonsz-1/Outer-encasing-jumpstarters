@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bp6fod8b87yhm" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dpx72icv41w15" path="res://player1.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://7ibfau4py8j7" path="res://assets/nature/FBX (Unity)/Bush_Common.fbx" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0, 0.38431373, 0.78431374, 1)
@@ -58,44 +59,39 @@ text = "host"
 _spawnable_scenes = PackedStringArray("uid://dpx72icv41w15")
 spawn_path = NodePath("..")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1460503220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.575779, 0.7087021, 2.3739872)
-use_collision = true
-size = Vector3(7.6726074, 2.4174042, 11.5896)
+[node name="mapObstacles" type="Node3D" parent="." unique_id=987948202]
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1662819520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.094727, 4.599821, 1.4166508)
-use_collision = true
-size = Vector3(31.42566, 0.543663, 13.504272)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=400845391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4448757, 3.174984, 3.659853)
-use_collision = true
-size = Vector3(5.743622, 0.18833542, 3.7579803)
-
-[node name="wall1" type="CSGBox3D" parent="." unique_id=1552889605]
+[node name="wall1" type="CSGBox3D" parent="mapObstacles" unique_id=1552889605]
 transform = Transform3D(-0.06649488, -0.99778676, 0, 0.99778676, -0.06649488, 0, 0, 0, 1, 73.33079, 48.345573, -6.647682)
 visible = false
 use_collision = true
 size = Vector3(100.65332, 1, 177.81714)
 
-[node name="wall2" type="CSGBox3D" parent="." unique_id=330448884]
+[node name="wall2" type="CSGBox3D" parent="mapObstacles" unique_id=330448884]
 transform = Transform3D(0.038746968, -0.99924904, 0, 0.99924904, 0.038746968, 0, 0, 0, 1, -80.6308, 21.465347, -13.295364)
 visible = false
 use_collision = true
 size = Vector3(100.65332, 1, 177.81714)
 
-[node name="wall3" type="CSGBox3D" parent="." unique_id=1753286788]
+[node name="wall3" type="CSGBox3D" parent="mapObstacles" unique_id=1753286788]
 transform = Transform3D(0.00023382338, -0.011035796, -0.999939, 0.9997756, 0.021182965, 1.110223e-16, 0.021181677, -0.99971473, 0.011038274, -1.5661869, 30.318192, 59.915207)
 visible = false
 use_collision = true
 size = Vector3(100.65332, 1, 177.81714)
 
-[node name="wall4" type="CSGBox3D" parent="." unique_id=909763060]
+[node name="wall4" type="CSGBox3D" parent="mapObstacles" unique_id=909763060]
 transform = Transform3D(0.99974155, 0.007865835, 0.021329284, 0.021411987, -0.010584603, -0.9997146, -0.007637834, 0.99991304, -0.010750287, -21.25978, -0.8875973, -54.743977)
 visible = false
 use_collision = true
 size = Vector3(216.40857, 1, 114.756226)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=686310535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.845764, 3.1514876, -4.4958496)
+use_collision = true
+size = Vector3(30.691528, 0.001, 9.991699)
+
+[node name="Bush_Common" parent="." unique_id=1829721573 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.643623, 0.2346947, 22.44771)
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
