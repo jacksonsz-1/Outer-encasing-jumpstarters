@@ -32,3 +32,7 @@ func del_player(id):
 @rpc("any_peer", "call_local")
 func _del_player(id):
 	get_node(str(id)).queue_free()
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	Global.sens = value

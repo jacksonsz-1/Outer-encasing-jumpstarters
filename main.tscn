@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bp6fod8b87yhm" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dpx72icv41w15" path="res://player1.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bxdlnv4cy2gh7" path="res://label.gd" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0, 0.38431373, 0.78431374, 1)
@@ -54,6 +55,24 @@ offset_right = 773.0
 offset_bottom = 814.0
 text = "host"
 
+[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1259652343]
+offset_left = 26.0
+offset_top = 1017.0
+offset_right = 1890.0
+offset_bottom = 1033.0
+min_value = 0.001
+max_value = 0.01
+step = 0.001
+value = 0.002
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=838849153]
+offset_left = 881.0
+offset_top = 969.0
+offset_right = 1064.0
+offset_bottom = 992.0
+text = "dfdf"
+script = ExtResource("3_h2yge")
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=931520718]
 _spawnable_scenes = PackedStringArray("uid://dpx72icv41w15")
 spawn_path = NodePath("..")
@@ -99,3 +118,4 @@ size = Vector3(216.40857, 1, 114.756226)
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
+[connection signal="value_changed" from="CanvasLayer/HSlider" to="." method="_on_h_slider_value_changed"]

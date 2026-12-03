@@ -113,11 +113,5 @@ offset_right = 24.0
 offset_bottom = 23.0
 texture = ExtResource("3_ytgb6")
 
-[node name="player1_CanvasLayer#HSlider" type="HSlider" parent="." unique_id=1211535585]
-offset_left = 347.0
-offset_top = 990.0
-offset_right = 1537.0
-offset_bottom = 1006.0
-
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1125858974]
 replication_config = SubResource("SceneReplicationConfig_ng0wg")
