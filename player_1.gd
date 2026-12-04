@@ -58,6 +58,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseButton and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		shoot_bullet()
 
 
 func _on_h_slider_value_changed(value: float) -> void:
@@ -69,3 +71,11 @@ func shoot_bullet() -> void:
 	if raycast.is_colliding():
 		var point = raycast.get_collision_point()
 		var collider: Object = raycast.get_collider()
+		
+		if collider and collider.has_method("take_damage"):
+			collider.take_damage(20.0)
+			
+func take_damage(val: float) -> void:
+	Global.player_health -= val
+	if Global.player_health <= 0:
+		queue_free()
