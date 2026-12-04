@@ -60,6 +60,7 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseButton and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		shoot_bullet()
+		print("67")
 
 
 func _on_h_slider_value_changed(value: float) -> void:
