@@ -64,4 +64,8 @@ func _on_h_slider_value_changed(value: float) -> void:
 	mouse_sensitivity = value
 	
 func shoot_bullet() -> void:
-	pass
+	raycast.force_raycast_update()
+	
+	if raycast.is_colliding():
+		var point = raycast.get_collision_point()
+		var collider: Object = raycast.get_collider()
