@@ -70,7 +70,6 @@ func _on_h_slider_value_changed(value: float) -> void:
 	
 func shoot_bullet() -> void:
 	raycast.force_raycast_update()
-	
 	if raycast.is_colliding():
 		var point = raycast.get_collision_point()
 		var collider: Object = raycast.get_collider()
@@ -78,7 +77,11 @@ func shoot_bullet() -> void:
 		if collider.has_method("take_damage"):
 			collider.take_damage(20.0)
 			
+@rpc ("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
+	if not is_multiplayer_authority():
+		print("son")
+		return
 	player_health -= val
 	print(player_health)
 	Global.local_player_hp = player_health
