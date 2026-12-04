@@ -4,14 +4,14 @@ var peer = ENetMultiplayerPeer.new()
 @export var player_scene : PackedScene
 
 func _on_host_pressed() -> void:
-	peer.create_server(1027)
+	peer.create_server(1050)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(add_player)
 	add_player()
 	$CanvasLayer.hide()
 
 func _on_join_pressed() -> void:
-	peer.create_client("127.0.0.1", 1027)
+	peer.create_client("10.176.33.215", 1050)
 	multiplayer.multiplayer_peer = peer
 	$CanvasLayer.hide()
 

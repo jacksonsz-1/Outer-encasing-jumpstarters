@@ -61,3 +61,6 @@ func _input(event: InputEvent) -> void:
 
 func _on_h_slider_value_changed(value: float) -> void:
 	mouse_sensitivity = value
+	
+func shoot_bullet() -> void:
+	pass
