@@ -75,7 +75,7 @@ func shoot_bullet() -> void:
 		var collider: Object = raycast.get_collider()
 		print(collider)
 		if collider.has_method("take_damage"):
-			collider.take_damage(20.0)
+			collider.take_damage(1.0)
 			
 @rpc ("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
