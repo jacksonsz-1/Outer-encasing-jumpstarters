@@ -80,5 +80,7 @@ func take_damage(val: float) -> void:
 		return
 		
 	player_health -= val
+	Global.local_player_hp = player_health
 	if player_health <= 0:
+		print("ded")
 		queue_free()
