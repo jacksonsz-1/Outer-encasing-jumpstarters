@@ -18,6 +18,8 @@ func _enter_tree():
 	
 	
 func _ready():
+	raycast.target_position = Vector3(0, 0, -100.0)
+	raycast.enabled = true
 	raycast.add_exception(self)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
@@ -72,7 +74,9 @@ func shoot_bullet() -> void:
 	if raycast.is_colliding():
 		var point = raycast.get_collision_point()
 		var collider: Object = raycast.get_collider()
-		collider.take_damage(20.0)
+		print(collider)
+		if collider.has_method("take_damage"):
+			collider.take_damage(20.0)
 			
 func take_damage(val: float) -> void:
 	player_health -= val
