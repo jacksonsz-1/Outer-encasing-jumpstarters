@@ -12,6 +12,20 @@ albedo_color = Color(0, 0.654902, 0.7490196, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_k4rvc"]
 
+[sub_resource type="GDScript" id="GDScript_3pafw"]
+script/source = "extends RayCast3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38mv4"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_k4rvc"]
@@ -59,6 +73,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42243558)
 
 [node name="MGP7_gun" parent="Node3D/Camera3D" unique_id=772388769 instance=ExtResource("2_pqb02")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.5838218, -0.4531212, -0.47191846)
+
+[node name="bullet" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1287642431]
+script = SubResource("GDScript_3pafw")
 
 [node name="Eyes" type="Node3D" parent="Node3D" unique_id=500395730]
 

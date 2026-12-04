@@ -5,7 +5,9 @@ const SPEED = 6
 const JUMP_VELOCITY = 6.2
 
 @export var mouse_sensitivity: float = Global.sens
+@export var damage: float = 25.0
 @onready var head: Node3D = $Node3D
+@onready var raycast: RayCast3D = $Node3D/Camera3D/bullet
 
 
 @onready var cam: Camera3D = $Node3D/Camera3D
@@ -16,6 +18,7 @@ func _enter_tree():
 	
 	
 func _ready():
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
 	
