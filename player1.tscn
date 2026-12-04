@@ -12,6 +12,14 @@ albedo_color = Color(0, 0.654902, 0.7490196, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_k4rvc"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gmx1s"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(0.8897961, 0.9172738, 0.3715996, 1)
+emission_energy_multiplier = 4.91
+
+[sub_resource type="TorusMesh" id="TorusMesh_8h5bl"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38mv4"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_k4rvc"]
@@ -24,14 +32,6 @@ albedo_color = Color(0, 0.654902, 0.7490196, 1)
 
 [sub_resource type="TorusMesh" id="TorusMesh_k4rvc"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gmx1s"]
-albedo_color = Color(1, 1, 0, 1)
-emission_enabled = true
-emission = Color(0.8897961, 0.9172738, 0.3715996, 1)
-emission_energy_multiplier = 4.91
-
-[sub_resource type="TorusMesh" id="TorusMesh_8h5bl"]
-
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ng0wg"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -39,7 +39,7 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
-properties/2/path = NodePath("Node3D/Camera3D/MGP7_gun:rotation")
+properties/2/path = NodePath("Node3D:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
@@ -63,34 +63,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42243558)
 [node name="MGP7_gun" parent="Node3D/Camera3D" unique_id=772388769 instance=ExtResource("2_pqb02")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.5838218, -0.4531212, -0.47191846)
 
-[node name="Eyes" type="Node3D" parent="Node3D" unique_id=500395730]
-
-[node name="Eye1" type="MeshInstance3D" parent="Node3D/Eyes" unique_id=102841946]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.145, -0.15, -0.4)
-material_override = SubResource("StandardMaterial3D_38mv4")
-mesh = SubResource("SphereMesh_k4rvc")
-
-[node name="pupil" type="MeshInstance3D" parent="Node3D/Eyes/Eye1" unique_id=1616827717]
-transform = Transform3D(0.19698873, 0.034575175, 1.5113291e-09, -0.0055910293, 0.03185434, 0.19736779, 0.034120128, -0.19439614, 0.032341287, 0.08865583, 0.07399273, -0.43116665)
-mesh = SubResource("TorusMesh_renmy")
-
-[node name="Eye2" type="MeshInstance3D" parent="Node3D/Eyes" unique_id=2081156262]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.14475217, -0.14999998, -0.4)
-material_override = SubResource("StandardMaterial3D_ph7m5")
-mesh = SubResource("SphereMesh_renmy")
-
-[node name="pupil1" type="MeshInstance3D" parent="Node3D/Eyes/Eye2" unique_id=314993099]
-transform = Transform3D(0.19452229, -0.045876406, 0.007511212, -6.6473376e-07, 0.032312404, 0.19737245, -0.046487227, -0.1919668, 0.031427275, -0.11212665, 0.073999405, -0.43000007)
-mesh = SubResource("TorusMesh_k4rvc")
-
-[node name="Halo" type="MeshInstance3D" parent="Node3D" unique_id=825991378]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.32467008, 0)
+[node name="Halo" type="MeshInstance3D" parent="." unique_id=825991378]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 1.12467, 0)
 material_override = SubResource("StandardMaterial3D_gmx1s")
 cast_shadow = 0
 mesh = SubResource("TorusMesh_8h5bl")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Node3D/Halo" unique_id=1334293935]
+[node name="OmniLight3D" type="OmniLight3D" parent="Halo" unique_id=1334293935]
 light_color = Color(0.8053846, 0.7927933, 1.540184e-06, 1)
+
+[node name="Eyes" type="Node3D" parent="." unique_id=500395730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79999995, 0)
+
+[node name="Eye1" type="MeshInstance3D" parent="Eyes" unique_id=102841946]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.145, -0.15, -0.4)
+material_override = SubResource("StandardMaterial3D_38mv4")
+mesh = SubResource("SphereMesh_k4rvc")
+
+[node name="pupil" type="MeshInstance3D" parent="Eyes/Eye1" unique_id=1616827717]
+transform = Transform3D(0.19698873, 0.034575175, 1.5113291e-09, -0.0055910293, 0.03185434, 0.19736779, 0.034120128, -0.19439614, 0.032341287, 0.08865583, 0.07399273, -0.43116665)
+mesh = SubResource("TorusMesh_renmy")
+
+[node name="Eye2" type="MeshInstance3D" parent="Eyes" unique_id=2081156262]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.14475217, -0.14999998, -0.4)
+material_override = SubResource("StandardMaterial3D_ph7m5")
+mesh = SubResource("SphereMesh_renmy")
+
+[node name="pupil1" type="MeshInstance3D" parent="Eyes/Eye2" unique_id=314993099]
+transform = Transform3D(0.19452229, -0.045876406, 0.007511212, -6.6473376e-07, 0.032312404, 0.19737245, -0.046487227, -0.1919668, 0.031427275, -0.11212665, 0.073999405, -0.43000007)
+mesh = SubResource("TorusMesh_k4rvc")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1932410900]
 
