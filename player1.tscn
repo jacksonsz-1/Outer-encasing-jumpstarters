@@ -73,6 +73,8 @@ transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32467008, 0.42243558)
 light_color = Color(0.8053846, 0.7927933, 1.540184e-06, 1)
 
+[node name="bullet" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1353065556]
+
 [node name="Eyes" type="Node3D" parent="Node3D" unique_id=500395730]
 
 [node name="Eye1" type="MeshInstance3D" parent="Node3D/Eyes" unique_id=102841946]
