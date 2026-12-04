@@ -77,15 +77,28 @@ func shoot_bullet() -> void:
 		if collider.has_method("take_damage"):
 			collider.take_damage(1.0)
 			
-@rpc ("any_peer", "call_local", "reliable")
+@rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
-	if not is_multiplayer_authority():
-		print("son")
-		return
 	player_health -= val
 	print(player_health)
 	Global.local_player_hp = player_health
 	print(Global.local_player_hp)
 	if player_health <= 0:
 		print("ded")
-		queue_free()
+		respawn.rpc()
+		
+		
+@rpc("any_peer", "call_local", "reliable")
+func respawn() -> void:
+	visible = false
+	$CollisionShape3D.set_deferred("disabled", true)
+	await get_tree().create_timer(3.0).timeout #3 second delay
+	player_health = 100
+	Global.local_player_hp = player_health
+	global_position = Vector3(0, 2, 0) 
+	finish_respawn.rpc()
+
+@rpc("any_peer", "call_local", "reliable")
+func finish_respawn() -> void:
+	visible = true
+	$CollisionShape3D.set_deferred("disabled", false)
