@@ -20,6 +20,7 @@ glow_enabled = true
 fog_enabled = true
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.01
+volumetric_fog_emission = Color(1, 1, 1, 1)
 volumetric_fog_emission_energy = 0.0
 volumetric_fog_sky_affect = 0.0
 
@@ -27,6 +28,8 @@ volumetric_fog_sky_affect = 0.0
 albedo_color = Color(0.81960785, 0.73333335, 0.45882353, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_renmy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4rvc"]
 
 [node name="Main" type="Node3D" unique_id=1271341292]
 script = ExtResource("1_0xm2m")
@@ -131,6 +134,24 @@ size = Vector3(216.40857, 1, 114.756226)
 transform = Transform3D(-4.5996985, 8.879346, 0, -8.879346, -4.5996985, 0, 0, 0, 10, -48.40635, 1.016263, 0)
 use_collision = true
 mesh = SubResource("PrismMesh_renmy")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="mapObstacles" unique_id=344633937]
+transform = Transform3D(1, 0, 0, 0, -0.008549868, 0.99996346, 0, -0.99996346, -0.008549868, -11.713912, 3.9444027, 0)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="mapObstacles/CSGCombiner3D" unique_id=1103677498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.681279, 4.7683716e-07)
+radius = 7.3808594
+height = 15.676758
+sides = 64
+material = SubResource("StandardMaterial3D_k4rvc")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="mapObstacles/CSGCombiner3D" unique_id=1750446597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.277294, 4.7683716e-07)
+operation = 2
+radius = 6.576172
+height = 16.998535
+sides = 64
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]

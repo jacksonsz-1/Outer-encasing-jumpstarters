@@ -71,14 +71,9 @@ func shoot_bullet() -> void:
 	if raycast.is_colliding():
 		var point = raycast.get_collision_point()
 		var collider: Object = raycast.get_collider()
-		
-		if collider and collider.has_method("take_damage"):
-			collider.take_damage(20.0)
+		collider.take_damage(20.0)
 			
 func take_damage(val: float) -> void:
-	if not is_multiplayer_authority():
-		return
-		
 	player_health -= val
 	print(player_health)
 	Global.local_player_hp = player_health
