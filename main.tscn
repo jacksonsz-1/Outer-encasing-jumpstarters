@@ -80,6 +80,10 @@ offset_bottom = 992.0
 text = "dfdf"
 script = ExtResource("3_h2yge")
 
+[node name="IPInput" type="LineEdit" parent="CanvasLayer" unique_id=664719157]
+offset_right = 68.5
+offset_bottom = 31.0
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=931520718]
 _spawnable_scenes = PackedStringArray("uid://dpx72icv41w15")
 spawn_path = NodePath("..")
