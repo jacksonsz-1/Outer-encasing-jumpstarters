@@ -11,14 +11,14 @@ const JUMP_VELOCITY = 6.2
 
 
 @onready var cam: Camera3D = $Node3D/Camera3D
-
+@export var player_health: int = 100	
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
 	
 func _ready():
-	
+	raycast.add_exception(self)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
 	
@@ -76,6 +76,9 @@ func shoot_bullet() -> void:
 			collider.take_damage(20.0)
 			
 func take_damage(val: float) -> void:
-	Global.player_health -= val
-	if Global.player_health <= 0:
+	if not is_multiplayer_authority():
+		return
+		
+	player_health -= val
+	if player_health <= 0:
 		queue_free()
