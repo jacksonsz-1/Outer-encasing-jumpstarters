@@ -22,6 +22,7 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
 	
+	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if is_multiplayer_authority():

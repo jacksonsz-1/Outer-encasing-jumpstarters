@@ -11,7 +11,7 @@ func _on_host_pressed() -> void:
 	$CanvasLayer.hide()
 
 func _on_join_pressed() -> void:
-	peer.create_client("10.176.33.215", 1050)
+	peer.create_client("10.176.33.215", 1050) #local is 127.0.0.1, jackson's is 10.176.33.215
 	multiplayer.multiplayer_peer = peer
 	$CanvasLayer.hide()
 
