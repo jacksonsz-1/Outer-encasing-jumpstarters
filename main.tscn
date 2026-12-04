@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dpx72icv41w15" path="res://player1.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bxdlnv4cy2gh7" path="res://label.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dncrnptks4s6x" path="res://assets/Jackson + Milsoz (1).png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cx0olavpftspp" path="res://assets/images (1).jpeg" id="5_lquwl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0, 0.38431373, 0.78431374, 1)
@@ -154,12 +155,19 @@ radius = 6.576172
 height = 16.998535
 sides = 64
 
-[node name="Decal" type="Decal" parent="mapObstacles/CSGCombiner3D" unique_id=1186278292]
-transform = Transform3D(-0.0441809, -0.99831474, 0.037763536, -0.8575253, 0.018505061, -0.5141195, 0.51254886, -0.05510144, -0.8568953, 4.544517, -1.9187562, 0.7470865)
+[node name="decals" type="Node3D" parent="." unique_id=708871416]
+
+[node name="nameTag" type="Decal" parent="decals" unique_id=1186278292]
+transform = Transform3D(-0.0441809, -0.99831474, 0.037763536, 0.5198619, -0.055257645, -0.8524684, 0.8531117, -0.018033275, 0.5214271, -7.169395, 4.707867, 1.9122987)
 size = Vector3(4.9686737, 4.5422363, 7.357483)
 texture_albedo = ExtResource("4_1bvp3")
 upper_fade = 0.00014648374
 lower_fade = 3.4168464e-05
+
+[node name="horse" type="Decal" parent="decals" unique_id=1180520221]
+transform = Transform3D(-0.9998668, 0.016323231, 0, -0.016323231, -0.9998668, 0, 0, 0, 1, 10.463783, 1.4732412, -4.02895)
+size = Vector3(3.0859375, 2, 6.305176)
+texture_albedo = ExtResource("5_lquwl")
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
