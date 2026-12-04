@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://m2sii6iov1mj"
+path="res://.godot/imported/Petal_4.obj-668e0d0a888d0863d1250991b753c941.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Petal_4.obj-668e0d0a888d0863d1250991b753c941.mesh"]
+
+source_file="res://assets/nature/OBJ/Petal_4.obj"
+dest_files=["res://.godot/imported/Petal_4.obj-668e0d0a888d0863d1250991b753c941.mesh", "res://.godot/imported/Petal_4.obj-668e0d0a888d0863d1250991b753c941.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
