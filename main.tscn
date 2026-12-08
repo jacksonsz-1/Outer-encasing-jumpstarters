@@ -165,8 +165,8 @@ upper_fade = 0.00014648374
 lower_fade = 3.4168464e-05
 
 [node name="horse" type="Decal" parent="decals" unique_id=1180520221]
-transform = Transform3D(-0.9998668, 0.016323231, 0, -0.016323231, -0.9998668, 0, 0, 0, 1, 10.463783, 1.4732412, -4.02895)
-size = Vector3(3.0859375, 2, 6.305176)
+transform = Transform3D(-0.9998668, 0.016323231, 0, -0.016323231, -0.9998668, 0, 0, 0, 1, 10.459797, 2.1160493, -4.02895)
+size = Vector3(3.0859375, 0.05822754, 6.305176)
 texture_albedo = ExtResource("5_lquwl")
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
