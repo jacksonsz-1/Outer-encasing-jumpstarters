@@ -9,16 +9,22 @@ const JUMP_VELOCITY = 6.2
 @onready var head: Node3D = $Node3D
 @onready var raycast: RayCast3D = $Node3D/Camera3D/bullet
 
+@onready var ammo_label: Label = $CanvasLayer/ammoLabel
 
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var player_health: int = 100
 @export var player_ammo: int = 20
+@export var reserve_ammo: int = 60
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
 	
 func _ready():
+	update_ammo_label()
+	if not is_multiplayer_authority():
+		print("not authority")
+		return
 	raycast.target_position = Vector3(0, 0, -100.0)
 	raycast.enabled = true
 	raycast.add_exception(self)
@@ -63,21 +69,27 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("shoot"):
 		shoot_bullet()
-		print("67")
+	if event.is_action_pressed("reload"):
+		reload()
 
 
 func _on_h_slider_value_changed(value: float) -> void:
 	mouse_sensitivity = value
 	
 func shoot_bullet() -> void:
-	player_ammo -= 1
-	raycast.force_raycast_update()
-	if raycast.is_colliding():
-		var point = raycast.get_collision_point()
-		var collider: Object = raycast.get_collider()
-		print(collider)
-		if collider.has_method("take_damage"):
-			collider.take_damage(1.0)
+	if player_ammo >= 1:
+		player_ammo -= 1
+		update_ammo_label()
+		raycast.force_raycast_update()
+		if raycast.is_colliding():
+			var point = raycast.get_collision_point()
+			var collider: Object = raycast.get_collider()
+			print(collider)
+			if collider.has_method("take_damage"):
+				collider.take_damage(1.0)
+	else:
+		reload()
+	
 			
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
@@ -106,3 +118,13 @@ func respawn() -> void:
 func finish_respawn() -> void:
 	visible = true
 	$CollisionShape3D.set_deferred("disabled", false)
+	
+func update_ammo_label() -> void:
+	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
+	
+func reload() -> void:
+	print("jackson likes taking dick")
+	await get_tree().create_timer(5.0).timeout
+	reserve_ammo = reserve_ammo - (20 - player_ammo)
+	player_ammo = 20
+	update_ammo_label()
