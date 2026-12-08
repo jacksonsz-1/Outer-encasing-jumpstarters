@@ -16,7 +16,7 @@ func _on_body_entered(body: Node3D) -> void:
 	print("on pad")
 	if body.is_in_group("players"):
 		var player_node = body
-		player_node.velocity.y += 15
+		player_node.velocity.y += 18
 		print("recognized player")
 		
 		
