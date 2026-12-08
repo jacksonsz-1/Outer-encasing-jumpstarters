@@ -108,7 +108,7 @@ spawn_path = NodePath("..")
 [node name="mapObstacles" type="Node3D" parent="." unique_id=987948202]
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="mapObstacles" unique_id=1125529004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.513062, 3.397011, -15.568911)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.513062, 18.7711, -15.568911)
 use_collision = true
 size = Vector3(7.802307, 0.2685664, 9.991699)
 
@@ -175,6 +175,7 @@ lower_fade = 3.4168464e-05
 
 [node name="horse" type="Decal" parent="decals" unique_id=1180520221]
 transform = Transform3D(-0.9998668, 0.016323231, 0, -0.016323231, -0.9998668, 0, 0, 0, 1, 10.459797, 2.1160493, -4.02895)
+visible = false
 size = Vector3(3.0859375, 0.05822754, 6.305176)
 texture_albedo = ExtResource("5_lquwl")
 
@@ -218,9 +219,37 @@ mesh = SubResource("PlaneMesh_3pafw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
 shape = SubResource("BoxShape3D_k4rvc")
 
+[node name="boost4" type="Area3D" parent="booster_pads" unique_id=185594736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.367805, 0.043376923, 34.44996)
+script = ExtResource("6_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost4" unique_id=881359295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008833766, 4.0615964)
+material_override = SubResource("StandardMaterial3D_3odsw")
+mesh = SubResource("PlaneMesh_3pafw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost4" unique_id=2114629251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
+shape = SubResource("BoxShape3D_k4rvc")
+
+[node name="boost5" type="Area3D" parent="booster_pads" unique_id=798276275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.895176, 2.1228514, -7.482752)
+script = ExtResource("6_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost5" unique_id=207297740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008833766, 4.0615964)
+material_override = SubResource("StandardMaterial3D_3odsw")
+mesh = SubResource("PlaneMesh_3pafw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost5" unique_id=176112633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
+shape = SubResource("BoxShape3D_k4rvc")
+
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
 [connection signal="value_changed" from="CanvasLayer/HSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="body_entered" from="booster_pads/boost" to="booster_pads/boost" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost2" to="booster_pads/boost2" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost3" to="booster_pads/boost3" method="_on_body_entered"]
+[connection signal="body_entered" from="booster_pads/boost4" to="booster_pads/boost4" method="_on_body_entered"]
+[connection signal="body_entered" from="booster_pads/boost5" to="booster_pads/boost5" method="_on_body_entered"]

@@ -85,9 +85,9 @@ func shoot_bullet() -> void:
 	if player_ammo >= 1:
 		player_ammo -= 1
 		update_ammo_label()
+		play_gun()
 		raycast.force_raycast_update()
-		if not gunshot.playing:
-			gunshot.play()
+		
 		if raycast.is_colliding():
 			var point = raycast.get_collision_point()
 			var collider: Object = raycast.get_collider()
@@ -109,6 +109,11 @@ func take_damage(val: float) -> void:
 		print("ded")
 		respawn.rpc()
 		
+@rpc("any_peer", "call_local", "reliable")
+func play_gun() -> void:
+	if not gunshot.playing:
+			gunshot.play()
+		
 		
 @rpc("any_peer", "call_local", "reliable")
 func respawn() -> void:
@@ -126,6 +131,7 @@ func respawn() -> void:
 func finish_respawn() -> void:
 	visible = true
 	$CollisionShape3D.set_deferred("disabled", false)
+	
 	
 func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
