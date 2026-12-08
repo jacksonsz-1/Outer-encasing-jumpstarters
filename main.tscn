@@ -108,9 +108,9 @@ spawn_path = NodePath("..")
 [node name="mapObstacles" type="Node3D" parent="." unique_id=987948202]
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="mapObstacles" unique_id=1125529004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.513062, 15.375065, -15.568911)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.513062, 15.46515, -15.568911)
 use_collision = true
-size = Vector3(7.802307, 0.2685664, 9.991699)
+size = Vector3(7.802307, 0.4487363, 9.991699)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="mapObstacles" unique_id=686310535]
 transform = Transform3D(1, 0, -2.1827873e-10, 0, 1, 0, 8.1490725e-10, 0, 1, 22.172935, 1.9694107, -4.4958534)
