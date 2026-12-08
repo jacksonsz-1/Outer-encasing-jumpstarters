@@ -4,14 +4,16 @@ extends CharacterBody3D
 const SPEED = 6
 const JUMP_VELOCITY = 6.2
 
-var reloading = false
+
+var reloading: bool = false
+var reload_timer: SceneTreeTimer = null
 
 @export var mouse_sensitivity: float = Global.sens
 @export var damage: float = 25.0
 @onready var head: Node3D = $Node3D
 @onready var raycast: RayCast3D = $Node3D/Camera3D/bullet
 @onready var gunshot: AudioStreamPlayer3D = $gunshot
-
+@onready var reload_label: Label = $CanvasLayer/reloadTimerLabel
 @onready var ammo_label: Label = $CanvasLayer/ammoLabel
 @onready var health_label: Label = $CanvasLayer/healthLabel
 
@@ -25,6 +27,7 @@ func _enter_tree():
 	
 	
 func _ready():
+	reload_label.hide()
 	update_health_label()
 	update_ammo_label()
 	if not is_multiplayer_authority():
@@ -38,7 +41,12 @@ func _ready():
 	
 	
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	if reloading and reload_timer != null:
+		reload_label.show()
+		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
+		reload_label.text = "%.1f" % reload_timer.time_left
+	else:
+		reload_label.hide()
 	if is_multiplayer_authority():
 		if not is_on_floor():
 			velocity += get_gravity() * delta
@@ -141,10 +149,14 @@ func update_health_label() -> void:
 func reload() -> void:
 	if reloading:
 		return
-	reloading = true	
-	await get_tree().create_timer(5.0).timeout
+		
+	reloading = true
+	reload_timer = get_tree().create_timer(3.0)
+	await reload_timer.timeout
+	
 	reserve_ammo = reserve_ammo - (20 - player_ammo)
 	player_ammo = 20
 	update_ammo_label()
 	
+	reload_timer = null
 	reloading = false
