@@ -40,3 +40,7 @@ func _del_player(id):
 
 func _on_h_slider_value_changed(value: float) -> void:
 	Global.sens = value
+
+
+func _on_booster_pad_body_entered(body: Node3D) -> void:
+	pass # Replace with function body.
