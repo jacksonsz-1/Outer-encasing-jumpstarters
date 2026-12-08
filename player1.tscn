@@ -143,4 +143,4 @@ replication_config = SubResource("SceneReplicationConfig_ng0wg")
 
 [node name="gunshot" type="AudioStreamPlayer3D" parent="." unique_id=1085506866]
 stream = ExtResource("4_3pafw")
-max_distance = 10.0
+max_distance = 150.0
