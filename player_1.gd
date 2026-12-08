@@ -8,6 +8,7 @@ const JUMP_VELOCITY = 6.2
 @export var damage: float = 25.0
 @onready var head: Node3D = $Node3D
 @onready var raycast: RayCast3D = $Node3D/Camera3D/bullet
+@onready var gunshot: AudioStreamPlayer3D = $gunshot
 
 @onready var ammo_label: Label = $CanvasLayer/ammoLabel
 
@@ -23,8 +24,8 @@ func _enter_tree():
 func _ready():
 	update_ammo_label()
 	if not is_multiplayer_authority():
-		print("not authority")
-		return
+		$CanvasLayer.hide()
+		set_process(false)
 	raycast.target_position = Vector3(0, 0, -100.0)
 	raycast.enabled = true
 	raycast.add_exception(self)
@@ -81,6 +82,8 @@ func shoot_bullet() -> void:
 		player_ammo -= 1
 		update_ammo_label()
 		raycast.force_raycast_update()
+		if not gunshot.playing:
+			gunshot.play()
 		if raycast.is_colliding():
 			var point = raycast.get_collision_point()
 			var collider: Object = raycast.get_collider()
