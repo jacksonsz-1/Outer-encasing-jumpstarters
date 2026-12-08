@@ -93,7 +93,7 @@ func shoot_bullet() -> void:
 	if player_ammo >= 1:
 		player_ammo -= 1
 		update_ammo_label()
-		play_gun()
+		play_gun.rpc()
 		raycast.force_raycast_update()
 		
 		if raycast.is_colliding():
