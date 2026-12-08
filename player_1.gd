@@ -4,6 +4,8 @@ extends CharacterBody3D
 const SPEED = 6
 const JUMP_VELOCITY = 6.2
 
+var reloading = false
+
 @export var mouse_sensitivity: float = Global.sens
 @export var damage: float = 25.0
 @onready var head: Node3D = $Node3D
@@ -137,7 +139,12 @@ func update_health_label() -> void:
 	health_label.text = "%d" % [player_health]
 	
 func reload() -> void:
+	if reloading:
+		return
+	reloading = true	
 	await get_tree().create_timer(5.0).timeout
 	reserve_ammo = reserve_ammo - (20 - player_ammo)
 	player_ammo = 20
 	update_ammo_label()
+	
+	reloading = false
