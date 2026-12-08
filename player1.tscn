@@ -43,7 +43,7 @@ properties/2/path = NodePath("Node3D:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
-[node name="player1" type="CharacterBody3D" unique_id=956141028]
+[node name="player1" type="CharacterBody3D" unique_id=956141028 groups=["players"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_ng0wg")
 
