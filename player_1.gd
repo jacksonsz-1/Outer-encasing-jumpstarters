@@ -91,6 +91,9 @@ func shoot_bullet() -> void:
 		reload()
 	
 			
+			
+			
+			
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
 	player_health -= val
