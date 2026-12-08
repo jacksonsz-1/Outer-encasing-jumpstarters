@@ -8,4 +8,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.text = "hp: " + str(Global.local_player_hp)
+	self.text = "ammo: " + str(Global.local_player_ammo)
