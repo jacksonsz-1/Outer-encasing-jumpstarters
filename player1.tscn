@@ -128,7 +128,14 @@ offset_top = 1019.0
 offset_right = 442.0
 offset_bottom = 1074.0
 theme_override_font_sizes/font_size = 40
-horizontal_alignment = 1
+script = SubResource("GDScript_ytgb6")
+
+[node name="healthLabel" type="Label" parent="CanvasLayer" unique_id=245165799]
+offset_left = 465.0
+offset_top = 1019.0
+offset_right = 899.0
+offset_bottom = 1074.0
+theme_override_font_sizes/font_size = 40
 script = SubResource("GDScript_ytgb6")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1125858974]

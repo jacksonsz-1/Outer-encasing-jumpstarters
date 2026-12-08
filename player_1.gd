@@ -11,6 +11,7 @@ const JUMP_VELOCITY = 6.2
 @onready var gunshot: AudioStreamPlayer3D = $gunshot
 
 @onready var ammo_label: Label = $CanvasLayer/ammoLabel
+@onready var health_label: Label = $CanvasLayer/healthLabel
 
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var player_health: int = 100
@@ -22,6 +23,7 @@ func _enter_tree():
 	
 	
 func _ready():
+	update_health_label()
 	update_ammo_label()
 	if not is_multiplayer_authority():
 		$CanvasLayer.hide()
@@ -89,7 +91,7 @@ func shoot_bullet() -> void:
 			var collider: Object = raycast.get_collider()
 			print(collider)
 			if collider.has_method("take_damage"):
-				collider.take_damage(1.0)
+				collider.take_damage(5.0)
 	else:
 		reload()
 	
@@ -100,9 +102,7 @@ func shoot_bullet() -> void:
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
 	player_health -= val
-	print(player_health)
-	Global.local_player_hp = player_health
-	print(Global.local_player_hp)
+	update_health_label()
 	if player_health <= 0:
 		print("ded")
 		respawn.rpc()
@@ -127,9 +127,10 @@ func finish_respawn() -> void:
 	
 func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
+func update_health_label() -> void:
+	health_label.text = "%d" % [player_health]
 	
 func reload() -> void:
-	print("jackson likes taking dick")
 	await get_tree().create_timer(5.0).timeout
 	reserve_ammo = reserve_ammo - (20 - player_ammo)
 	player_ammo = 20
