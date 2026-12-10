@@ -20,8 +20,8 @@ var reload_timer: SceneTreeTimer = null
 
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var player_health: int = 100
-@export var player_ammo: int = 20
-@export var reserve_ammo: int = 60
+@export var player_ammo: int = 40
+@export var reserve_ammo: int = 120
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
