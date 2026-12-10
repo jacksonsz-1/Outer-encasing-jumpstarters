@@ -46,7 +46,10 @@ func _physics_process(delta: float) -> void:
 		shoot_bullet()
 	if Input.is_action_just_pressed("reload"):
 		reload()
-	
+	if Input.is_action_pressed("zoom"):
+		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 35.0, 0.1)
+	else:
+		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 75.0, 0.1)
 	if reloading and reload_timer != null:
 		reload_label.show()
 		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
