@@ -20,8 +20,8 @@ var reload_timer: SceneTreeTimer = null
 
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var player_health: int = 100
-@export var player_ammo: int = 20
-@export var reserve_ammo: int = 60
+@export var player_ammo: int = 40
+@export var reserve_ammo: int = 120
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
@@ -46,7 +46,10 @@ func _physics_process(delta: float) -> void:
 		shoot_bullet()
 	if Input.is_action_just_pressed("reload"):
 		reload()
-	
+	if Input.is_action_pressed("zoom"):
+		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 35.0, 0.1)
+	else:
+		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 75.0, 0.1)
 	if reloading and reload_timer != null:
 		reload_label.show()
 		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
