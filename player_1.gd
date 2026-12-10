@@ -7,6 +7,7 @@ const JUMP_VELOCITY = 6.2
 
 var reloading: bool = false
 var reload_timer: SceneTreeTimer = null
+@onready var shoot_timer: SceneTreeTimer = get_tree().create_timer(0.1)
 
 @export var mouse_sensitivity: float = Global.sens
 @export var damage: float = 25.0
@@ -41,6 +42,11 @@ func _ready():
 	
 	
 func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("shoot"):
+		shoot_bullet()
+	if Input.is_action_just_pressed("reload"):
+		reload()
+	
 	if reloading and reload_timer != null:
 		reload_label.show()
 		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
@@ -80,16 +86,14 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if event.is_action_pressed("shoot"):
-		shoot_bullet()
-	if event.is_action_pressed("reload"):
-		reload()
 
 
 func _on_h_slider_value_changed(value: float) -> void:
 	mouse_sensitivity = value
 	
 func shoot_bullet() -> void:
+	if shoot_timer.time_left != 0:
+		return
 	if player_ammo >= 1:
 		player_ammo -= 1
 		update_ammo_label()
@@ -102,6 +106,7 @@ func shoot_bullet() -> void:
 			print(collider)
 			if collider.has_method("take_damage"):
 				collider.take_damage(5.0)
+		shoot_timer = get_tree().create_timer(0.05)
 	else:
 		reload()
 	
@@ -149,7 +154,8 @@ func update_health_label() -> void:
 func reload() -> void:
 	if reloading:
 		return
-		
+	if reserve_ammo <= 0:
+		return
 	reloading = true
 	reload_timer = get_tree().create_timer(3.0)
 	await reload_timer.timeout
