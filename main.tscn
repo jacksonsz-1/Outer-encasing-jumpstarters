@@ -112,6 +112,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.513062, 15.46515, -15.5689
 use_collision = true
 size = Vector3(7.802307, 0.4487363, 9.991699)
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="mapObstacles/CSGBox3D2" unique_id=1976500876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8577862, 5.950856, -15.568911)
+use_collision = true
+size = Vector3(7.802307, 0.4487363, 9.991699)
+
 [node name="CSGBox3D" type="CSGBox3D" parent="mapObstacles" unique_id=686310535]
 transform = Transform3D(1, 0, -2.1827873e-10, 0, 1, 0, 8.1490725e-10, 0, 1, 22.172935, 1.9694107, -4.4958534)
 use_collision = true
@@ -143,8 +148,21 @@ size = Vector3(216.40857, 1, 114.756226)
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="mapObstacles" unique_id=759092660]
 transform = Transform3D(-4.5996985, 8.879346, 0, -8.879346, -4.5996985, 0, 0, 0, 10, -48.40635, 1.016263, 0)
-use_collision = true
 mesh = SubResource("PrismMesh_renmy")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="mapObstacles" unique_id=27862951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2165985, 8.475496, 17.861946)
+use_collision = true
+radius = 2.172574
+radial_segments = 50
+rings = 50
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="mapObstacles" unique_id=1436311683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5297604, 2.9117165, 35.723892)
+use_collision = true
+radius = 2.172574
+radial_segments = 50
+rings = 50
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="mapObstacles" unique_id=344633937]
 transform = Transform3D(1, 0, 0, 0, -0.008549868, 0.99996346, 0, -0.99996346, -0.008549868, -11.713912, 3.9444027, 0)
@@ -164,6 +182,8 @@ radius = 6.576172
 height = 16.998535
 sides = 64
 
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="mapObstacles" unique_id=1787444304]
+
 [node name="decals" type="Node3D" parent="." unique_id=708871416]
 
 [node name="nameTag" type="Decal" parent="decals" unique_id=1186278292]
@@ -181,15 +201,54 @@ texture_albedo = ExtResource("5_lquwl")
 
 [node name="booster_pads" type="Node3D" parent="." unique_id=345176519]
 
-[node name="boost" type="Area3D" parent="booster_pads" unique_id=734240277]
+[node name="boost8" type="Area3D" parent="booster_pads" unique_id=1959208975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.256584, 15.728094, -19.350782)
 script = ExtResource("6_7mycd")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost" unique_id=1283068303]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost8" unique_id=1103333455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008833766, 4.0615964)
 material_override = SubResource("StandardMaterial3D_3odsw")
 mesh = SubResource("PlaneMesh_3pafw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost" unique_id=557592087]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost8" unique_id=509394737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
+shape = SubResource("BoxShape3D_k4rvc")
+
+[node name="boost9" type="Area3D" parent="booster_pads" unique_id=1248986551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.708942, 11.566964, 1.2514982)
+script = ExtResource("6_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost9" unique_id=1542337174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008833766, 4.0615964)
+material_override = SubResource("StandardMaterial3D_3odsw")
+mesh = SubResource("PlaneMesh_3pafw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost9" unique_id=866614418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
+shape = SubResource("BoxShape3D_k4rvc")
+
+[node name="boost7" type="Area3D" parent="booster_pads" unique_id=83675222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.256584, 15.728094, -19.350782)
+script = ExtResource("6_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost7" unique_id=1230433778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008833766, 4.0615964)
+material_override = SubResource("StandardMaterial3D_3odsw")
+mesh = SubResource("PlaneMesh_3pafw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost7" unique_id=1882843656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
+shape = SubResource("BoxShape3D_k4rvc")
+
+[node name="boost6" type="Area3D" parent="booster_pads" unique_id=496377204]
+script = ExtResource("6_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost6" unique_id=81190021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008833766, 4.0615964)
+material_override = SubResource("StandardMaterial3D_3odsw")
+mesh = SubResource("PlaneMesh_3pafw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost6" unique_id=977829512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
 shape = SubResource("BoxShape3D_k4rvc")
 
@@ -248,7 +307,10 @@ shape = SubResource("BoxShape3D_k4rvc")
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
 [connection signal="value_changed" from="CanvasLayer/HSlider" to="." method="_on_h_slider_value_changed"]
-[connection signal="body_entered" from="booster_pads/boost" to="booster_pads/boost" method="_on_body_entered"]
+[connection signal="body_entered" from="booster_pads/boost8" to="booster_pads/boost8" method="_on_body_entered"]
+[connection signal="body_entered" from="booster_pads/boost9" to="booster_pads/boost9" method="_on_body_entered"]
+[connection signal="body_entered" from="booster_pads/boost7" to="booster_pads/boost7" method="_on_body_entered"]
+[connection signal="body_entered" from="booster_pads/boost6" to="booster_pads/boost6" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost2" to="booster_pads/boost2" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost3" to="booster_pads/boost3" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost4" to="booster_pads/boost4" method="_on_body_entered"]
