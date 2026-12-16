@@ -5,6 +5,7 @@ const SPEED = 6
 const JUMP_VELOCITY = 6.2
 signal health_changed(current_health: float, max_health: float)
 
+@onready var score = 0;
 var reloading: bool = false
 var reload_timer: SceneTreeTimer = null
 @onready var shoot_timer: SceneTreeTimer = get_tree().create_timer(0.1)
@@ -164,8 +165,8 @@ func respawn() -> void:
 	Global.local_player_hp = player_health
 	player_ammo = 20
 	Global.local_player_ammo = player_ammo
-	global_position = Vector3(0, 2, 0) 
-	finish_respawn.rpc()
+	global_position = Vector3(0, 2, 0)
+	score += 1;
 
 @rpc("any_peer", "call_local", "reliable")
 func finish_respawn() -> void:
