@@ -270,6 +270,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.
 shape = SubResource("BoxShape3D_k4rvc")
 
 [node name="boost6" type="Area3D" parent="booster_pads" unique_id=496377204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13225174, 0)
 script = ExtResource("6_7mycd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost6" unique_id=81190021]

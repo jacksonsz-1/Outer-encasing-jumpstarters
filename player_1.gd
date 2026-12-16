@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 		shoot_bullet()
 		play_gun()
 		
-	if not Input.is_action_pressed("shoot") and gunshot.playing or reloading:
+	if not Input.is_action_pressed("shoot") and gunshot.playing or reloading or player_ammo == 0:
 		gunshot.stop()
 		
 	if Input.is_action_just_pressed("reload"):
