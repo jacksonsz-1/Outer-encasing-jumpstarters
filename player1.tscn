@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dpx72icv41w15"]
 
 [ext_resource type="Script" uid="uid://dbfeg2relphkt" path="res://player_1.gd" id="1_ng0wg"]
+[ext_resource type="Script" uid="uid://dr5evviyy8dco" path="res://health_bar.gd" id="2_3odsw"]
 [ext_resource type="PackedScene" uid="uid://btkfclkmvf8oe" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/MGP7_Rigged.glb" id="2_pqb02"]
 [ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 [ext_resource type="AudioStream" uid="uid://cnriwmfhxhav0" path="res://assets/machine gun.mp3" id="4_3pafw"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_k4rvc"]
+viewport_path = NodePath("Sprite3D/SubViewport")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_renmy"]
 
@@ -48,6 +52,20 @@ properties/2/replication_mode = 1
 [node name="player1" type="CharacterBody3D" unique_id=956141028 groups=["players"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_ng0wg")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=642342748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082868814, 1.654285, 0)
+billboard = 1
+texture = SubResource("ViewportTexture_k4rvc")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D" unique_id=1662723591]
+transparent_bg = true
+size = Vector2i(200, 30)
+
+[node name="ProgressBar" type="ProgressBar" parent="Sprite3D/SubViewport" unique_id=203455028]
+offset_right = 4.0
+offset_bottom = 27.0
+script = ExtResource("2_3odsw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1164566740]
 shape = SubResource("CapsuleShape3D_renmy")

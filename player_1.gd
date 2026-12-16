@@ -20,6 +20,7 @@ var reload_timer: SceneTreeTimer = null
 
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var player_health: int = 100
+@export var player_health_max: int = 100
 @export var player_ammo: int = 40
 @export var reserve_ammo: int = 120
 
