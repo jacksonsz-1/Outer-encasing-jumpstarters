@@ -39,7 +39,7 @@ func _ready():
 		$CanvasLayer.hide()
 		set_process(false)
 	raycast.target_position = Vector3(0, 0, -100.0)
-	raycast.enabled = true
+	raycast.enabled = true 
 	raycast.add_exception(self)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
