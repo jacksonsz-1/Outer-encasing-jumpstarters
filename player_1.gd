@@ -168,7 +168,7 @@ func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
 func update_health_label() -> void:
 	if is_multiplayer_authority():
-		health_label.text = "%d" % [Global.local_player_hp]
+		health_label.text = "%d" % [player_health]
 	
 func reload() -> void:	
 	if reloading:
