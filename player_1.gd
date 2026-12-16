@@ -29,7 +29,6 @@ func _enter_tree():
 	
 func _ready():
 	reload_label.hide()
-	update_health_label()
 	update_ammo_label()
 	if not is_multiplayer_authority():
 		$CanvasLayer.hide()
@@ -128,10 +127,9 @@ func shoot_bullet() -> void:
 			
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
+	Global.local_player_health -= val
 	update_health_label()
-	player_health -= val
-	update_health_label()
-	if player_health <= 0:
+	if Global.local_player_health <= 0:
 		print("ded")
 		respawn.rpc()
 		
@@ -169,7 +167,7 @@ func finish_respawn() -> void:
 func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
 func update_health_label() -> void:
-	health_label.text = "%d" % [player_health]
+	health_label.text = "%d" % [Global.local_player_hp]
 	
 func reload() -> void:
 	if reloading:
