@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 const SPEED = 6
 const JUMP_VELOCITY = 6.2
-
+signal health_changed(current_health: float, max_health: float)
 
 var reloading: bool = false
 var reload_timer: SceneTreeTimer = null
@@ -32,6 +32,7 @@ func _ready():
 	player_health = max_health
 	if is_multiplayer_authority():
 		update_health_label()
+		health_changed.emit(player_health, max_health)
 	reload_label.hide()
 	update_ammo_label()
 	if not is_multiplayer_authority():
@@ -131,6 +132,7 @@ func take_damage(val: float) -> void:
 	player_health -= val
 	update_health_label()
 	
+	
 	if player_health <= 0:
 		if is_multiplayer_authority():
 			respawn.rpc()
@@ -168,7 +170,9 @@ func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
 func update_health_label() -> void:
 	if is_multiplayer_authority():
-		health_label.text = "%d" % [Global.local_player_hp]
+		health_label.text = "%d" % [player_health]
+		health_changed.emit(player_health, max_health)
+		
 	
 func reload() -> void:	
 	if reloading:
