@@ -119,7 +119,7 @@ use_collision = true
 size = Vector3(1.9460754, 0.4487363, 3.3093262)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="mapObstacles" unique_id=1761552260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9412575, 16.396915, -40.02436)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.973171, 16.396915, -29.466423)
 use_collision = true
 size = Vector3(1.9460754, 0.4487363, 3.3093262)
 
@@ -139,7 +139,7 @@ use_collision = true
 size = Vector3(24.504295, 0.4487363, 8.569702)
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="mapObstacles" unique_id=791857591]
-transform = Transform3D(0.99928457, -0.03781502, 0, 0.03781502, 0.99928457, 0, 0, 0, 1, 17.732794, 1.920193, -13.053307)
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 17.733, 1.5875499, -13.053)
 use_collision = true
 size = Vector3(20.401558, 0.4487363, 7.830414)
 
@@ -257,7 +257,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.
 shape = SubResource("BoxShape3D_k4rvc")
 
 [node name="boost7" type="Area3D" parent="booster_pads" unique_id=83675222]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.256584, 15.728094, -19.350782)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8921318, 0.02356577, -28.601)
 script = ExtResource("6_7mycd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="booster_pads/boost7" unique_id=1230433778]
@@ -335,7 +335,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.835613, 0, 2.6957588)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.534134, 0, 12.044624)
 
 [node name="barrel5" parent="BARRELS" unique_id=733529046 instance=ExtResource("7_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.17741, 0, 51.7881)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.17741, 0, -24.30655)
 
 [node name="barrel8" parent="BARRELS" unique_id=152610294 instance=ExtResource("7_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.53223, 0, 23.707047)

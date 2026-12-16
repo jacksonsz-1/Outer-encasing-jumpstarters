@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("reload"):
 		reload()
 	if Input.is_action_pressed("zoom"):
-		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 35.0, 0.2)
+		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 30.0, 0.2)
 	else:
 		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 75.0, 0.2)
 	if reloading and reload_timer != null:
