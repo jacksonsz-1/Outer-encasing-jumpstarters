@@ -12,5 +12,5 @@ func _process(delta: float) -> void:
 
 
 func update_bar(current_health: float, max_health: float) -> void:
-	max_value =player.player_health_max
-	value = player.player_health
+	max_value =$"../../..".max_health
+	value =$"../../..".player_health
