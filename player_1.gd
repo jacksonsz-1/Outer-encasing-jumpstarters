@@ -31,8 +31,13 @@ func _enter_tree():
 func _ready():
 	player_health = max_health
 	if is_multiplayer_authority():
+		
+		var health_bar = get_tree().get_first_node_in_group("health_bar")
+		if health_bar:
+			health_changed.connect(health_bar.update_bar)
+		
+		# Initialize UI on spawn
 		update_health_label()
-		health_changed.emit(player_health, max_health)
 	reload_label.hide()
 	update_ammo_label()
 	if not is_multiplayer_authority():
