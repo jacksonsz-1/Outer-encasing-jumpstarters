@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dncrnptks4s6x" path="res://assets/Jackson + Milsoz (1).png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://cx0olavpftspp" path="res://assets/images (1).jpeg" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://dvf53vxwj7wmb" path="res://boost_pad.gd" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://veqgqqm7j6yp" path="res://assets/barrel.glb" id="7_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0, 0.38431373, 0.78431374, 1)
@@ -318,6 +319,9 @@ mesh = SubResource("PlaneMesh_3pafw")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="booster_pads/boost4" unique_id=2114629251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001296997, 0.22028565, 4.0550814)
 shape = SubResource("BoxShape3D_k4rvc")
+
+[node name="barrel" parent="." unique_id=1368440735 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.601, 0, 21.472)
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
