@@ -19,6 +19,7 @@ var reload_timer: SceneTreeTimer = null
 @onready var health_label: Label = $CanvasLayer/healthLabel
 
 @onready var cam: Camera3D = $Node3D/Camera3D
+@export var max_health: int = 100
 @export var player_health: int = 100
 @export var player_health_max: int = 100
 @export var player_ammo: int = 40
@@ -29,8 +30,10 @@ func _enter_tree():
 	
 	
 func _ready():
+	player_health = max_health
+	if is_multiplayer_authority():
+		update_health_label()
 	reload_label.hide()
-	update_health_label()
 	update_ammo_label()
 	if not is_multiplayer_authority():
 		$CanvasLayer.hide()
@@ -43,7 +46,6 @@ func _ready():
 	
 	
 func _physics_process(delta: float) -> void:
-	update_health_label()
 	if Input.is_action_pressed("shoot"):
 		shoot_bullet()
 		play_gun()
@@ -85,7 +87,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 func _input(event: InputEvent) -> void:
-	update_health_label()
 	if not is_multiplayer_authority():
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -116,12 +117,11 @@ func shoot_bullet() -> void:
 			var collider: Object = raycast.get_collider()
 			print(collider)
 			if collider.has_method("take_damage"):
-				collider.take_damage(5.0)
-				update_health_label()
+				collider.take_damage.rpc(2)
+				
 		shoot_timer = get_tree().create_timer(0.05)
 	else:
 		reload()
-		update_health_label()
 	
 			
 			
@@ -129,16 +129,15 @@ func shoot_bullet() -> void:
 			
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
-	update_health_label()
 	player_health -= val
 	update_health_label()
+	
 	if player_health <= 0:
-		print("ded")
-		respawn.rpc()
+		if is_multiplayer_authority():
+			respawn.rpc()
 		
 @rpc("any_peer", "call_local", "reliable")
 func play_gun() -> void:
-	update_health_label()
 	if Input.is_action_pressed("shoot"):
 		if not gunshot.playing:
 			gunshot.play()
@@ -162,7 +161,6 @@ func respawn() -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func finish_respawn() -> void:
-	update_health_label()
 	visible = true
 	$CollisionShape3D.set_deferred("disabled", false)
 	
@@ -170,9 +168,10 @@ func finish_respawn() -> void:
 func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
 func update_health_label() -> void:
-	health_label.text = "%d" % [player_health]
+	if is_multiplayer_authority():
+		health_label.text = "%d" % [Global.local_player_hp]
 	
-func reload() -> void:
+func reload() -> void:	
 	if reloading:
 		return
 	if reserve_ammo <= 0:
