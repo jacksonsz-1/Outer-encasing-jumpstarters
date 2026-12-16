@@ -52,7 +52,9 @@ func _physics_process(delta: float) -> void:
 		
 	if not Input.is_action_pressed("shoot") and gunshot.playing or reloading or player_ammo == 0:
 		gunshot.stop()
-		
+	
+	if Input.is_action_pressed("rsp"):
+		respawn.rpc()
 	if Input.is_action_just_pressed("reload"):
 		reload()
 	if Input.is_action_pressed("zoom"):
