@@ -44,6 +44,11 @@ func _ready():
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("shoot"):
 		shoot_bullet()
+		play_gun()
+		
+	if not Input.is_action_pressed("shoot") and gunshot.playing or reloading:
+		gunshot.stop()
+		
 	if Input.is_action_just_pressed("reload"):
 		reload()
 	if Input.is_action_pressed("zoom"):
@@ -100,7 +105,7 @@ func shoot_bullet() -> void:
 	if player_ammo >= 1:
 		player_ammo -= 1
 		update_ammo_label()
-		play_gun.rpc()
+	
 		raycast.force_raycast_update()
 		
 		if raycast.is_colliding():
@@ -127,8 +132,13 @@ func take_damage(val: float) -> void:
 		
 @rpc("any_peer", "call_local", "reliable")
 func play_gun() -> void:
-	if not gunshot.playing:
+	if Input.is_action_pressed("shoot"):
+		if not gunshot.playing:
 			gunshot.play()
+	else:
+		gunshot.stop()
+
+
 		
 		
 @rpc("any_peer", "call_local", "reliable")
