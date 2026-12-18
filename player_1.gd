@@ -5,6 +5,7 @@ const SPEED = 6
 const JUMP_VELOCITY = 6.2
 signal health_changed(current_health: float)
 signal gun_1_shoot
+signal gun_2_shoot
 
 @onready var score = 0;
 var reloading: bool = false
