@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 [ext_resource type="AudioStream" uid="uid://cnriwmfhxhav0" path="res://assets/machine gun.mp3" id="4_3pafw"]
 [ext_resource type="Script" uid="uid://c2dvbg2gux00u" path="res://mgp_7_rigged.gd" id="5_bjfdx"]
+[ext_resource type="PackedScene" uid="uid://dvea23fbb0if4" path="res://gun_2.tscn" id="6_hfcs4"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_k4rvc"]
 viewport_path = NodePath("Sprite3D/SubViewport")
@@ -111,6 +112,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32467008, 0.42243558)
 light_color = Color(0.8053846, 0.7927933, 1.540184e-06, 1)
 
 [node name="bullet" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1353065556]
+
+[node name="Gun2" parent="Node3D/Camera3D" unique_id=2064836647 instance=ExtResource("6_hfcs4")]
 
 [node name="Eyes" type="Node3D" parent="Node3D" unique_id=500395730]
 
