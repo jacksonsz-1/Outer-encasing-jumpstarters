@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://lvsttxrii7ej"]
+
+[ext_resource type="PackedScene" uid="uid://bau2ums3alpxs" path="res://assets/jackson_made/bullet.glb" id="1_v7oki"]
+
+[node name="bullet" unique_id=1556458110 groups=["ammo"] instance=ExtResource("1_v7oki")]
+
+[node name="Cylinder" parent="." index="0" unique_id=824368076 groups=["ammo"]]
+
+[node name="StaticBody3D" parent="Cylinder" index="0" unique_id=1248743991 groups=["ammo"]]
+
+[node name="CollisionShape3D" parent="Cylinder/StaticBody3D" index="0" unique_id=1377403121 groups=["ammo"]]
