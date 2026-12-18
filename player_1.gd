@@ -164,12 +164,12 @@ func play_gun() -> void:
 @rpc("any_peer", "call_local", "reliable")
 func respawn() -> void:
 	visible = false
-	$CollisionShape3D.set_deferred("disabled", true)
+	$CollisionShape3D.disabled = true
 	await get_tree().create_timer(3.0).timeout #3 second delay
+	visible = true
+	$CollisionShape3D.disabled = false
 	player_health = 100
-	Global.local_player_hp = player_health
 	player_ammo = 20
-	Global.local_player_ammo = player_ammo
 	global_position = Vector3(0, 2, 0)
 	score += 1;
 
