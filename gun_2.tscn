@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dvea23fbb0if4"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ctkvv"]
+
+[sub_resource type="GDScript" id="GDScript_ewpdb"]
+
+[node name="Gun2" type="MeshInstance3D" unique_id=2064836647]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, -0.25, 0, 0.25, -1.0927847e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_ctkvv")
+script = SubResource("GDScript_ewpdb")

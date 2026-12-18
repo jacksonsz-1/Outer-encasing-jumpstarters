@@ -4,6 +4,7 @@ extends CharacterBody3D
 const SPEED = 6
 const JUMP_VELOCITY = 6.2
 signal health_changed(current_health: float)
+signal gun_1_shoot
 
 @onready var score = 0;
 var reloading: bool = false
@@ -115,28 +116,7 @@ func _on_h_slider_value_changed(value: float) -> void:
 	mouse_sensitivity = value
 	
 func shoot_bullet() -> void:
-	if shoot_timer.time_left != 0:
-		return
-	if player_ammo >= 1:
-		player_ammo -= 1
-		update_ammo_label()
-	
-		raycast.force_raycast_update()
-		
-		if raycast.is_colliding():
-			var point = raycast.get_collision_point()
-			var collider: Object = raycast.get_collider()
-			print(collider)
-			if collider.has_method("take_damage"):
-				collider.take_damage.rpc(2)
-				
-		shoot_timer = get_tree().create_timer(0.05)
-	else:
-		reload()
-	
-			
-			
-			
+	gun_1_shoot.emit()
 			
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
@@ -196,8 +176,8 @@ func reload() -> void:
 	reload_timer = get_tree().create_timer(3.0)
 	await reload_timer.timeout
 	
-	reserve_ammo = reserve_ammo - (20 - player_ammo)
-	player_ammo = 20
+	reserve_ammo = reserve_ammo - (40 - player_ammo)
+	player_ammo = 40
 	update_ammo_label()
 	
 	reload_timer = null
