@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 const SPEED = 6
 const JUMP_VELOCITY = 6.2
-signal health_changed(current_health: float, max_health: float)
+signal health_changed(current_health: float)
 
 @onready var score = 0;
 var reloading: bool = false
@@ -21,7 +21,12 @@ var reload_timer: SceneTreeTimer = null
 
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var max_health: int = 100
-@export var player_health: int = 100
+
+@export var player_health: float = 100.0:
+	set(new_value):
+		player_health = clamp(new_value, 0.0, max_health)
+		update_health_label()
+		
 @export var player_ammo: int = 40
 @export var reserve_ammo: int = 120
 
@@ -36,10 +41,10 @@ func _ready():
 		var health_bar = get_tree().get_first_node_in_group("health_bar")
 		if health_bar:
 			health_changed.connect(health_bar.update_bar)
-		
-		# Initialize UI on spawn
+			
 		update_health_label()
-	reload_label.hide()
+		
+		
 	update_ammo_label()
 	if not is_multiplayer_authority():
 		$CanvasLayer.hide()
@@ -179,7 +184,7 @@ func update_ammo_label() -> void:
 func update_health_label() -> void:
 	if is_multiplayer_authority():
 		health_label.text = "%d" % [player_health]
-		health_changed.emit(player_health, max_health)
+		health_changed.emit(player_health)
 		
 	
 func reload() -> void:	
