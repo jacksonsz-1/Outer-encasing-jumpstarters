@@ -114,6 +114,7 @@ light_color = Color(0.8053846, 0.7927933, 1.540184e-06, 1)
 [node name="bullet" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1353065556]
 
 [node name="Gun2" parent="Node3D/Camera3D" unique_id=2064836647 instance=ExtResource("6_hfcs4")]
+visible = false
 
 [node name="Eyes" type="Node3D" parent="Node3D" unique_id=500395730]
 
