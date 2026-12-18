@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cx0olavpftspp" path="res://assets/images (1).jpeg" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://dvf53vxwj7wmb" path="res://boost_pad.gd" id="6_7mycd"]
 [ext_resource type="PackedScene" uid="uid://veqgqqm7j6yp" path="res://assets/barrel.glb" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://bxqjw8drcyfm2" path="res://assets/nature/glTF/Rock_Medium_2.gltf" id="8_5vw27"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0, 0.38431373, 0.78431374, 1)
@@ -356,6 +357,9 @@ transform = Transform3D(-0.9998668, 0.016323231, 0, -0.016323231, -0.9998668, 0,
 visible = false
 size = Vector3(3.0859375, 0.05822754, 6.305176)
 texture_albedo = ExtResource("5_lquwl")
+
+[node name="Rock_Medium_22" parent="." unique_id=1808269603 instance=ExtResource("8_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.168478, 0.07638766, -15.68162)
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
