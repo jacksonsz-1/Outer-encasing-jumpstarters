@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://dncrnptks4s6x" path="res://assets/Jackson + Milsoz (1).png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://cx0olavpftspp" path="res://assets/images (1).jpeg" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://dvf53vxwj7wmb" path="res://boost_pad.gd" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://veqgqqm7j6yp" path="res://assets/barrel.glb" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://veqgqqm7j6yp" path="res://assets/jackson_made/barrel.glb" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://bxqjw8drcyfm2" path="res://assets/nature/glTF/Rock_Medium_2.gltf" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bau2ums3alpxs" path="res://assets/jackson_made/bullet.glb" id="9_kek77"]
+[ext_resource type="Script" uid="uid://fnwqg3i3dnde" path="res://assets/jackson_made/bullet.gd" id="10_4c57u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0, 0.38431373, 0.78431374, 1)
@@ -360,6 +362,10 @@ texture_albedo = ExtResource("5_lquwl")
 
 [node name="Rock_Medium_22" parent="." unique_id=1808269603 instance=ExtResource("8_5vw27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.168478, 0.07638766, -15.68162)
+
+[node name="bullet" parent="." unique_id=712174897 instance=ExtResource("9_kek77")]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.27167287, 0.12725507, 0, -0.12725507, 0.27167287, 8.7048435, 1.0255461, 14.5981)
+script = ExtResource("10_4c57u")
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
