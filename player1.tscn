@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://73l0ktph0o3c" path="res://assets/arcade_font/ARCADECLASSIC.TTF" id="2_woueq"]
 [ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 [ext_resource type="AudioStream" uid="uid://cnriwmfhxhav0" path="res://assets/machine gun.mp3" id="4_3pafw"]
-[ext_resource type="Script" uid="uid://c2dvbg2gux00u" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/mgp_7_rigged.gd" id="5_bjfdx"]
+[ext_resource type="Script" uid="uid://c2dvbg2gux00u" path="res://mgp_7_rigged.gd" id="5_bjfdx"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_k4rvc"]
 viewport_path = NodePath("Sprite3D/SubViewport")
@@ -112,10 +112,6 @@ light_color = Color(0.8053846, 0.7927933, 1.540184e-06, 1)
 
 [node name="bullet" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1353065556]
 
-[node name="Gun2" parent="Node3D/Camera3D" unique_id=2064836647 instance=ExtResource("4_woueq")]
-transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, -0.25, 0, 0.25, -1.0927847e-08, 0.41491514, -0.3393172, -0.61354727)
-visible = false
-
 [node name="Eyes" type="Node3D" parent="Node3D" unique_id=500395730]
 
 [node name="Eye1" type="MeshInstance3D" parent="Node3D/Eyes" unique_id=102841946]
@@ -192,4 +188,5 @@ replication_config = SubResource("SceneReplicationConfig_ng0wg")
 stream = ExtResource("4_3pafw")
 max_distance = 150.0
 
+[connection signal="gun_1_shoot" from="." to="Node3D/Camera3D/MGP7_gun" method="_on_player_1_gun_1_shoot"]
 [connection signal="health_changed" from="." to="Sprite3D/SubViewport/ProgressBar" method="_on_player_1_health_changed"]

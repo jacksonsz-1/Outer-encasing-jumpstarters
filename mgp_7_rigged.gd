@@ -6,14 +6,14 @@ var reload_timer: SceneTreeTimer = null
 
 @export var mouse_sensitivity: float = Global.sens
 @export var damage: float = 25.0
-@onready var head: Node3D = $Node3D
-@onready var raycast: RayCast3D = $Node3D/Camera3D/bullet
-@onready var gunshot: AudioStreamPlayer3D = $gunshot
-@onready var reload_label: Label = $CanvasLayer/reloadTimerLabel
-@onready var ammo_label: Label = $CanvasLayer/ammoLabel
-@onready var health_label: Label = $CanvasLayer/healthLabel
+@onready var head: Node3D = $"../.."
+@onready var raycast: RayCast3D = $"../bullet"
+@onready var gunshot: AudioStreamPlayer3D = $"../../../gunshot"
+@onready var reload_label: Label = $"../../../CanvasLayer/reloadTimerLabel"
+@onready var ammo_label: Label = $"../../../CanvasLayer/ammoLabel"
+@onready var health_label: Label = $"../../../CanvasLayer/healthLabel"
 
-@onready var cam: Camera3D = $Node3D/Camera3D
+@onready var cam: Camera3D = $".."
 @export var max_health: int = 100
 
 @export var player_health: float = 100.0
@@ -28,14 +28,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if Input.is_action_just_pressed("reload"):
+		reload()
+	if reloading and reload_timer != null:
+		reload_label.show()
+		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
+		reload_label.text = "%.1f" % reload_timer.time_left
+	else:
+		reload_label.hide()
 	
 func _on_player_1_gun_1_shoot() -> void:
+	print("66")
 	if shoot_timer.time_left != 0:
 		return
 	if player_ammo >= 1:
 		player_ammo -= 1
 		update_ammo_label()
+		print("67")
 	
 		raycast.force_raycast_update()
 		
@@ -62,11 +71,11 @@ func reload() -> void:
 	reserve_ammo = reserve_ammo - (20 - player_ammo)
 	player_ammo = 20
 	update_ammo_label()
+	print("zerra")
 	
 	reload_timer = null
 	reloading = false
 	
 func update_ammo_label() -> void:
+	print("beh")
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
-
-		

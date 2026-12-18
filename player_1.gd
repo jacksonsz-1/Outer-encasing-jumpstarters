@@ -65,18 +65,11 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("rsp"):
 		respawn.rpc()
-	if Input.is_action_just_pressed("reload"):
-		reload()
 	if Input.is_action_pressed("zoom"):
 		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 30.0, 0.2)
 	else:
 		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 75.0, 0.2)
-	if reloading and reload_timer != null:
-		reload_label.show()
-		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
-		reload_label.text = "%.1f" % reload_timer.time_left
-	else:
-		reload_label.hide()
+	
 	if is_multiplayer_authority():
 		if not is_on_floor():
 			velocity += get_gravity() * delta
@@ -164,21 +157,3 @@ func update_ammo_label() -> void:
 func update_health_label() -> void:
 	if is_multiplayer_authority():
 		health_label.text = "%d" % [player_health]
-		
-		
-	
-func reload() -> void:	
-	if reloading:
-		return
-	if reserve_ammo <= 0:
-		return
-	reloading = true
-	reload_timer = get_tree().create_timer(3.0)
-	await reload_timer.timeout
-	
-	reserve_ammo = reserve_ammo - (40 - player_ammo)
-	player_ammo = 40
-	update_ammo_label()
-	
-	reload_timer = null
-	reloading = false
