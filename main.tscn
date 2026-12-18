@@ -102,6 +102,13 @@ offset_right = 1091.0
 offset_bottom = 145.0
 text = "10.176.33.215"
 
+[node name="SwitchGun" type="Button" parent="CanvasLayer" unique_id=954399691]
+offset_left = 1658.0
+offset_top = 402.0
+offset_right = 1881.0
+offset_bottom = 459.0
+text = "switch weapon to m1"
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=931520718]
 _spawnable_scenes = PackedStringArray("uid://dpx72icv41w15")
 spawn_path = NodePath("..")
@@ -353,6 +360,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.35482, 0, 13.467865)
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
 [connection signal="value_changed" from="CanvasLayer/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/SwitchGun" to="." method="_on_button_pressed"]
 [connection signal="body_entered" from="booster_pads/boost8" to="booster_pads/boost8" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost9" to="booster_pads/boost9" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost7" to="booster_pads/boost7" method="_on_body_entered"]
