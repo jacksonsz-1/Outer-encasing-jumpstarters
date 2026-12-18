@@ -12,10 +12,9 @@ func _process(delta: float) -> void:
 
 
 
-func update_bar(current_health: float, max_health: float) -> void:
-	max_value = max_health
+func update_bar(current_health: float) -> void:
 	value = current_health
 
 
-func _on_player_1_health_changed(current_health: float, max_health: float) -> void:
-	update_bar(current_health, max_health)
+func _on_player_1_health_changed(current_health: float) -> void:
+	update_bar(current_health)
