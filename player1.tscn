@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://73l0ktph0o3c" path="res://assets/arcade_font/ARCADECLASSIC.TTF" id="2_woueq"]
 [ext_resource type="Texture2D" uid="uid://cipljovufnn1b" path="res://assets/crosshair-020.png" id="3_ytgb6"]
 [ext_resource type="AudioStream" uid="uid://cnriwmfhxhav0" path="res://assets/machine gun.mp3" id="4_3pafw"]
+[ext_resource type="Script" uid="uid://c2dvbg2gux00u" path="res://mgp_7_rigged.gd" id="5_bjfdx"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_k4rvc"]
 viewport_path = NodePath("Sprite3D/SubViewport")
@@ -103,6 +104,7 @@ mesh = SubResource("TorusMesh_8h5bl")
 
 [node name="MGP7_gun" parent="Node3D/Camera3D" unique_id=772388769 instance=ExtResource("2_pqb02")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.5838218, -0.4531212, -0.47191846)
+script = ExtResource("5_bjfdx")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Node3D/Camera3D" unique_id=1334293935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32467008, 0.42243558)
@@ -186,4 +188,5 @@ replication_config = SubResource("SceneReplicationConfig_ng0wg")
 stream = ExtResource("4_3pafw")
 max_distance = 150.0
 
+[connection signal="gun_1_shoot" from="." to="Node3D/Camera3D/MGP7_gun" method="_on_player_1_gun_1_shoot"]
 [connection signal="health_changed" from="." to="Sprite3D/SubViewport/ProgressBar" method="_on_player_1_health_changed"]

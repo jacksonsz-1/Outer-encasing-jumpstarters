@@ -4,6 +4,7 @@ extends CharacterBody3D
 const SPEED = 6
 const JUMP_VELOCITY = 6.2
 signal health_changed(current_health: float)
+signal gun_1_shoot
 
 @onready var score = 0;
 var reloading: bool = false
@@ -64,18 +65,11 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("rsp"):
 		respawn.rpc()
-	if Input.is_action_just_pressed("reload"):
-		reload()
 	if Input.is_action_pressed("zoom"):
 		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 30.0, 0.2)
 	else:
 		$Node3D/Camera3D.fov = lerp($Node3D/Camera3D.fov, 75.0, 0.2)
-	if reloading and reload_timer != null:
-		reload_label.show()
-		# Displays remaining time like "2.4" (use "%.0f" for whole numbers like "2")
-		reload_label.text = "%.1f" % reload_timer.time_left
-	else:
-		reload_label.hide()
+	
 	if is_multiplayer_authority():
 		if not is_on_floor():
 			velocity += get_gravity() * delta
@@ -115,28 +109,7 @@ func _on_h_slider_value_changed(value: float) -> void:
 	mouse_sensitivity = value
 	
 func shoot_bullet() -> void:
-	if shoot_timer.time_left != 0:
-		return
-	if player_ammo >= 1:
-		player_ammo -= 1
-		update_ammo_label()
-	
-		raycast.force_raycast_update()
-		
-		if raycast.is_colliding():
-			var point = raycast.get_collision_point()
-			var collider: Object = raycast.get_collider()
-			print(collider)
-			if collider.has_method("take_damage"):
-				collider.take_damage.rpc(2)
-				
-		shoot_timer = get_tree().create_timer(0.05)
-	else:
-		reload()
-	
-			
-			
-			
+	gun_1_shoot.emit()
 			
 @rpc("any_peer", "call_local", "reliable")
 func take_damage(val: float) -> void:
@@ -184,21 +157,3 @@ func update_ammo_label() -> void:
 func update_health_label() -> void:
 	if is_multiplayer_authority():
 		health_label.text = "%d" % [player_health]
-		
-		
-	
-func reload() -> void:	
-	if reloading:
-		return
-	if reserve_ammo <= 0:
-		return
-	reloading = true
-	reload_timer = get_tree().create_timer(3.0)
-	await reload_timer.timeout
-	
-	reserve_ammo = reserve_ammo - (20 - player_ammo)
-	player_ammo = 20
-	update_ammo_label()
-	
-	reload_timer = null
-	reloading = false

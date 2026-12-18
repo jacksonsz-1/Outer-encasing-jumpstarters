@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d2j07mmxommfe"]
+
+[ext_resource type="PackedScene" uid="uid://btkfclkmvf8oe" path="res://assets/ShooterEssentials_PolyPack-Starter_alstraInfinite/GLB/Guns/MGP7/MGP7_Rigged.glb" id="1_kdmud"]
+[ext_resource type="Script" uid="uid://c2dvbg2gux00u" path="res://mgp_7_rigged.gd" id="2_mgosi"]
+
+[node name="MGP7_Rigged2" unique_id=211149504 instance=ExtResource("1_kdmud")]
+script = ExtResource("2_mgosi")
