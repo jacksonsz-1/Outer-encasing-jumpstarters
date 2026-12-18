@@ -22,10 +22,7 @@ var reload_timer: SceneTreeTimer = null
 @onready var cam: Camera3D = $Node3D/Camera3D
 @export var max_health: int = 100
 
-@export var player_health: float = 100.0:
-	set(new_value):
-		player_health = clamp(new_value, 0.0, max_health)
-		update_health_label()
+@export var player_health: float = 100.0
 		
 @export var player_ammo: int = 40
 @export var reserve_ammo: int = 120
@@ -43,6 +40,7 @@ func _ready():
 			health_changed.connect(health_bar.update_bar)
 			
 		update_health_label()
+		health_changed.emit(player_health)
 		
 		
 	update_ammo_label()
@@ -144,6 +142,7 @@ func shoot_bullet() -> void:
 func take_damage(val: float) -> void:
 	player_health -= val
 	update_health_label()
+	health_changed.emit(player_health)
 	
 	
 	if player_health <= 0:
@@ -172,6 +171,7 @@ func respawn() -> void:
 	player_ammo = 20
 	global_position = Vector3(0, 2, 0)
 	score += 1;
+	health_changed.emit(player_health)
 
 @rpc("any_peer", "call_local", "reliable")
 func finish_respawn() -> void:
@@ -184,7 +184,7 @@ func update_ammo_label() -> void:
 func update_health_label() -> void:
 	if is_multiplayer_authority():
 		health_label.text = "%d" % [player_health]
-		health_changed.emit(player_health)
+		
 		
 	
 func reload() -> void:	
