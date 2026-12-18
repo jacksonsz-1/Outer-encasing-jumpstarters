@@ -124,7 +124,7 @@ func take_damage(val: float) -> void:
 		
 @rpc("any_peer", "call_local", "reliable")
 func play_gun() -> void:
-	if Input.is_action_pressed("shoot"):
+	if Input.is_action_pressed("shoot") && not reloading:
 		if not gunshot.playing:
 			gunshot.play()
 	else:
