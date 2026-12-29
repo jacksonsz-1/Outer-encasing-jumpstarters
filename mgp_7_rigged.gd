@@ -1,5 +1,7 @@
 extends Node3D
 
+signal ammo
+
 var reloading: bool = false
 var reload_timer: SceneTreeTimer = null
 @onready var shoot_timer: SceneTreeTimer = get_tree().create_timer(0.1)
@@ -21,6 +23,10 @@ var reload_timer: SceneTreeTimer = null
 @export var player_ammo: int = 40
 @export var reserve_ammo: int = 120
 
+@onready var bullet = $bullet
+
+@onready var static_body_3d: StaticBody3D = $Cylinder/StaticBody3D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -38,13 +44,13 @@ func _process(delta: float) -> void:
 		reload_label.hide()
 	
 func _on_player_1_gun_1_shoot() -> void:
-	print("66")
+	
 	if shoot_timer.time_left != 0:
 		return
 	if player_ammo >= 1:
 		player_ammo -= 1
 		update_ammo_label()
-		print("67")
+	
 	
 		raycast.force_raycast_update()
 		
@@ -54,6 +60,10 @@ func _on_player_1_gun_1_shoot() -> void:
 			print(collider)
 			if collider.has_method("take_damage"):
 				collider.take_damage.rpc(2)
+			if collider.owner and collider.owner.is_in_group("ammo"):
+				print("ammo hit")
+				ammo.emit()
+				
 				
 		shoot_timer = get_tree().create_timer(0.05)
 	else:

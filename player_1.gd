@@ -27,13 +27,18 @@ var reload_timer: SceneTreeTimer = null
 @export var player_health: float = 100.0
 		
 @export var player_ammo: int = 40
+@export var player_ammo_start: int = 40
 @export var reserve_ammo: int = 120
+@export var reserve_ammo_start: int = 120
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
 	
 func _ready():
+	
+	
+	
 	player_health = max_health
 	if is_multiplayer_authority():
 		
@@ -141,8 +146,8 @@ func respawn() -> void:
 	await get_tree().create_timer(3.0).timeout #3 second delay
 	visible = true
 	$CollisionShape3D.disabled = false
-	player_health = 100
-	player_ammo = 20
+	player_health = reserve_ammo_start
+	player_ammo = player_ammo_start
 	global_position = Vector3(0, 2, 0)
 	score += 1;
 	health_changed.emit(player_health)
@@ -154,7 +159,28 @@ func finish_respawn() -> void:
 	
 	
 func update_ammo_label() -> void:
+	
+	print("player ammo: ", player_ammo)
+	print("player ammo start: ", player_ammo_start)
+	print("player ammo reserve : ", reserve_ammo)
+	print("player ammo reserve : ", reserve_ammo_start)
+	
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
 func update_health_label() -> void:
 	if is_multiplayer_authority():
 		health_label.text = "%d" % [player_health]
+
+
+func _on_mgp_7_gun_ammo() -> void:
+	print("ammo hit recieved")
+	if reserve_ammo < reserve_ammo_start:
+		reserve_ammo = reserve_ammo_start
+	update_ammo_label()
+
+
+
+
+
+func _on_mgp_7_gun_ammo_update(player_ammo1: Variant, reserve_ammo1: Variant) -> void:
+	player_ammo = player_ammo
+	reserve_ammo = reserve_ammo

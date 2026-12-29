@@ -15,7 +15,7 @@ func _on_join_pressed() -> void:
 	var target_ip := ip_input.text.strip_edges()
 	if target_ip.is_empty():
 		target_ip = "127.0.0.1"
-	peer.create_client("10.176.33.215", 1050) #local is 127.0.0.1, jackson's is 10.176.33.215
+	peer.create_client(target_ip, 1050) #local is 127.0.0.1, jackson's is 10.176.33.215
 	multiplayer.multiplayer_peer = peer
 	$CanvasLayer.hide()
 

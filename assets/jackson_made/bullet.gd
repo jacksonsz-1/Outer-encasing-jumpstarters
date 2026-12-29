@@ -8,7 +8,7 @@ func _ready() -> void:
 
 
 
-@export var speed_degrees := Vector3(0, 90, 0)
+@export var speed_degrees := Vector3(10, 100, 10)
 
 func _process(delta: float) -> void:
-	rotation_degrees += speed_degrees * delta
+	rotation_degrees += speed_degrees * delta * 3
