@@ -22,6 +22,8 @@ var reload_timer: SceneTreeTimer = null
 		
 @export var player_ammo: int = 40
 @export var reserve_ammo: int = 120
+@export var player_ammo_start: int = 40
+@export var reserve_ammo_start: int = 120
 
 @onready var bullet = $bullet
 
@@ -57,12 +59,9 @@ func _on_player_1_gun_1_shoot() -> void:
 		if raycast.is_colliding():
 			var point = raycast.get_collision_point()
 			var collider: Object = raycast.get_collider()
-			print(collider)
 			if collider.has_method("take_damage"):
 				collider.take_damage.rpc(2)
-			if collider.owner and collider.owner.is_in_group("ammo"):
-				print("ammo hit")
-				ammo.emit()
+
 				
 				
 		shoot_timer = get_tree().create_timer(0.05)
@@ -81,11 +80,14 @@ func reload() -> void:
 	reserve_ammo = reserve_ammo - (20 - player_ammo)
 	player_ammo = 20
 	update_ammo_label()
-	print("zerra")
 	
 	reload_timer = null
 	reloading = false
 	
 func update_ammo_label() -> void:
-	print("beh")
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
+	
+func ammo_hit():
+	if reserve_ammo < reserve_ammo_start:
+		reserve_ammo = reserve_ammo_start
+		update_ammo_label()

@@ -31,6 +31,10 @@ var reload_timer: SceneTreeTimer = null
 @export var reserve_ammo: int = 120
 @export var reserve_ammo_start: int = 120
 
+
+@onready var halo: MeshInstance3D = $Node3D/Camera3D/Halo
+@onready var gun_1: Node3D = $Node3D/Camera3D/MGP7_gun
+
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
@@ -62,13 +66,21 @@ func _ready():
 	
 	
 func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("shoot"):
+	
+		
+	if not Input.is_action_pressed("shoot") and gunshot.playing:
+		gunshot.stop()
+		
+	elif reloading:
+		gunshot.stop()
+		
+	elif player_ammo == 0:
+		gunshot.stop()
+		
+	elif Input.is_action_pressed("shoot"):
 		shoot_bullet()
 		play_gun()
 		
-	if not Input.is_action_pressed("shoot") and gunshot.playing or reloading or player_ammo == 0:
-		gunshot.stop()
-	
 	if Input.is_action_pressed("rsp"):
 		respawn.rpc()
 	if Input.is_action_pressed("zoom"):
@@ -184,3 +196,10 @@ func _on_mgp_7_gun_ammo() -> void:
 func _on_mgp_7_gun_ammo_update(player_ammo1: Variant, reserve_ammo1: Variant) -> void:
 	player_ammo = player_ammo
 	reserve_ammo = reserve_ammo
+	
+func ammo_hit():
+	if not is_multiplayer_authority():
+		return
+	else:
+		gun_1.ammo_hit()
+		
