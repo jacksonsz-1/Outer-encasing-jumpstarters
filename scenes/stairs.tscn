@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bwyvq503p1ocw"]
+
+[ext_resource type="PackedScene" uid="uid://cmwajy0mci4sp" path="res://assets/jackson_made/stairs.glb" id="1_tpqne"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4kyds"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pegpe"]
+size = Vector3(1.9466553, 2.8994944, 0.3078003)
+
+[node name="Stairs" type="StaticBody3D" unique_id=1265409760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.026918, 0)
+physics_material_override = SubResource("PhysicsMaterial_4kyds")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2049508595]
+transform = Transform3D(0.9998477, -0.017452404, -2.9881264e-11, 0.012182325, 0.6979249, -0.7160672, 0.012497098, 0.7159582, 0.6980312, -0.00053698895, -0.09649354, -0.13299152)
+shape = SubResource("BoxShape3D_pegpe")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="stairs" parent="." unique_id=1384148968 instance=ExtResource("1_tpqne")]

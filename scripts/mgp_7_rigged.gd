@@ -77,8 +77,8 @@ func reload() -> void:
 	reload_timer = get_tree().create_timer(3.0)
 	await reload_timer.timeout
 	
-	reserve_ammo = reserve_ammo - (20 - player_ammo)
-	player_ammo = 20
+	reserve_ammo = reserve_ammo - (40 - player_ammo)
+	player_ammo = 40
 	update_ammo_label()
 	
 	reload_timer = null
@@ -88,6 +88,5 @@ func update_ammo_label() -> void:
 	ammo_label.text = "%d / %d" % [player_ammo, reserve_ammo]
 	
 func ammo_hit():
-	if reserve_ammo < reserve_ammo_start:
-		reserve_ammo = reserve_ammo_start
-		update_ammo_label()
+	reserve_ammo += 80
+	update_ammo_label()

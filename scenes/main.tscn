@@ -12,7 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://ddv14net6dib3" path="res://assets/jackson_made/shipping_crate_red.glb" id="11_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://bh2mo5y23ujwq" path="res://assets/jackson_made/shipping_crate_green.glb" id="11_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://bnykebxtvfbsg" path="res://assets/jackson_made/shipping_crate_blue.glb" id="13_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://f3lgba0hirg5" path="res://assets/jackson_made/shipping_crate_white.glb" id="13_muem4"]
 [ext_resource type="PackedScene" uid="uid://b3xw3a17xqdd1" path="res://scenes/bullet_real.tscn" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://bwyvq503p1ocw" path="res://scenes/stairs.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://d08rnh200e0os" path="res://assets/jackson_made/stairs_block.glb" id="15_jkv2x"]
+[ext_resource type="Script" uid="uid://c02u76i51iewa" path="res://scenes/area_3d.gd" id="17_muem4"]
+[ext_resource type="Script" uid="uid://bln6dn0yluo78" path="res://scenes/platform.gd" id="18_dp3eg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a8y0u"]
 sky_top_color = Color(0.1175079, 0.66929877, 0.99999994, 1)
@@ -38,6 +43,11 @@ albedo_texture = ExtResource("5_a8y0u")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k4rvc"]
 size = Vector3(1.940628, 0.08251953, 1.9103317)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4atjp"]
+size = Vector3(2.0297852, 1, 2.3286133)
+
+[sub_resource type="TorusMesh" id="TorusMesh_pegpe"]
 
 [node name="Main" type="Node3D" unique_id=1271341292]
 script = ExtResource("1_choun")
@@ -297,7 +307,7 @@ texture_albedo = ExtResource("5_a8y0u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.527988, 0.025550842, 30.282234)
 
 [node name="shipping_crate_red" parent="shipping_crates" unique_id=160563724 instance=ExtResource("11_eb6dy")]
-transform = Transform3D(-0.75356334, 0, -0.6573753, 0, 1, 0, 0.6573753, 0, -0.75356334, -69.365685, 0, -22.177792)
+transform = Transform3D(-0.93753356, 0, -0.34789476, 0, 1, 0, 0.34789476, 0, -0.93753356, -71.861786, 0, -36.82037)
 
 [node name="shipping_crate_red4" parent="shipping_crates" unique_id=885450782 instance=ExtResource("11_eb6dy")]
 transform = Transform3D(-0.9576803, 0, -0.28783384, 0, 1, 0, 0.28783384, 0, -0.9576803, -1.5911407, 0, -13.704414)
@@ -332,6 +342,9 @@ transform = Transform3D(-0.59201324, 0, 0.80592823, 0, 1, 0, -0.80592823, 0, -0.
 [node name="shipping_crate_grey2" parent="shipping_crates" unique_id=187181417 instance=ExtResource("10_a8y0u")]
 transform = Transform3D(-0.58354115, 0, 0.8120835, 0, 1, 0, -0.8120835, 0, -0.58354115, -38.544037, 5.984962, -53.259796)
 
+[node name="shipping_crate_white" parent="shipping_crates" unique_id=268620013 instance=ExtResource("13_muem4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.337, 0.01, -73.546)
+
 [node name="bullets" type="Node3D" parent="." unique_id=431162738]
 transform = Transform3D(0.89794654, 0.4401046, 0, -0.4401046, 0.89794654, 0, 0, 0, 1, -1.5912104, 1.7464843, -6.089167)
 
@@ -342,6 +355,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9458003, 0)
 
 [node name="bullet3" parent="bullets" unique_id=1772721987 instance=ExtResource("13_trceg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 7.8916016, 0)
+
+[node name="STAIRS" type="Node3D" parent="." unique_id=1404432625]
+
+[node name="Stairs" parent="STAIRS" unique_id=1265409760 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(0.9591857, 0, 0.2827768, 0, 1, 0, -0.2827768, 0, 0.9591857, 10.939969, 1.026919, 8.173819)
+
+[node name="stairs_block" parent="STAIRS" unique_id=201404297 instance=ExtResource("15_jkv2x")]
+transform = Transform3D(0.9591857, 0, 0.2827768, 0, 1, 0, -0.2827768, 0, 0.9591857, 11.508073, 1.025547, 10.088823)
+
+[node name="Stairs2" parent="STAIRS" unique_id=56014757 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(0.959314, 0, 0.28234145, 0, 1, 0, -0.28234145, 0, 0.959314, 11.496168, 3.030861, 10.118306)
+
+[node name="stairs_block2" parent="STAIRS" unique_id=679527112 instance=ExtResource("15_jkv2x")]
+transform = Transform3D(0.959314, 0, 0.28234145, 0, 1, 0, -0.28234145, 0, 0.959314, 12.036795, 3.03832, 11.7542095)
+
+[node name="stairs_block3" parent="STAIRS" unique_id=436199312 instance=ExtResource("15_jkv2x")]
+transform = Transform3D(0.959314, 0, 0.28234145, 0, 1, 0, -0.28234145, 0, 0.959314, 12.076469, 1.0582881, 11.976472)
+
+[node name="shipping_crate_grey" parent="." unique_id=2093857238 instance=ExtResource("10_a8y0u")]
+transform = Transform3D(0.44534442, 0, -0.89535934, 0, 1, 0, 0.89535934, 0, 0.44534442, -55.855404, 6.039954, -11.73023)
+
+[node name="don_worry_bout_it" type="Area3D" parent="." unique_id=574766192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.696478, 1.367918, -44.84923)
+script = ExtResource("17_muem4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="don_worry_bout_it" unique_id=421668979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022216797, 0.7319758, 0.66430664)
+shape = SubResource("BoxShape3D_4atjp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="don_worry_bout_it" unique_id=423612209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87384844, 0.58906937)
+mesh = SubResource("TorusMesh_pegpe")
+
+[node name="platform" type="CSGBox3D" parent="." unique_id=523596306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.696478, 2.392541, -44.84923)
+use_collision = true
+script = ExtResource("18_dp3eg")
 
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
@@ -354,3 +404,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 7.8916016, 0)
 [connection signal="body_entered" from="booster_pads/boost2" to="booster_pads/boost2" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost3" to="booster_pads/boost3" method="_on_body_entered"]
 [connection signal="body_entered" from="booster_pads/boost4" to="booster_pads/boost4" method="_on_body_entered"]
+[connection signal="body_entered" from="don_worry_bout_it" to="don_worry_bout_it" method="_on_body_entered"]

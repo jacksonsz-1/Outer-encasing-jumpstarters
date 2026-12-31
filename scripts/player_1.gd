@@ -201,5 +201,9 @@ func ammo_hit():
 	if not is_multiplayer_authority():
 		return
 	else:
-		gun_1.ammo_hit()
+		current_gun.ammo_hit()
+		
+
+func teleport():
+	global_position = Vector3(0, 100, 0)
 		
