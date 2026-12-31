@@ -35,13 +35,17 @@ var reload_timer: SceneTreeTimer = null
 @onready var halo: MeshInstance3D = $Node3D/Camera3D/Halo
 @onready var gun_1: Node3D = $Node3D/Camera3D/MGP7_gun
 
+@onready var health_bar: Sprite3D = $Sprite3D
+
+
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
 	
 func _ready():
 	
-	
+	if is_multiplayer_authority():
+		health_bar.hide()
 	
 	player_health = max_health
 	if is_multiplayer_authority():
@@ -201,9 +205,9 @@ func ammo_hit():
 	if not is_multiplayer_authority():
 		return
 	else:
-		current_gun.ammo_hit()
+		gun_1.ammo_hit()
 		
 
 func teleport():
-	global_position = Vector3(0, 100, 0)
+	global_position = Vector3(0, 100, 100)
 		
